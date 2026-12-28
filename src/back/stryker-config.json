@@ -1,6 +1,0 @@
-{
-  "stryker-config": {
-    "project": "Bouchonnois/Bouchonnois.csproj",
-    "test-projects": ["Bouchonnois.Tests/Bouchonnois.Tests.csproj"]
-  }
-}

@@ -150,6 +150,15 @@ flowchart TB
     classDef externe fill:#e4e0d5,stroke:#5c4033,color:#10241f
 ```
 
+## Les histoires
+Chaque histoire part d'un symptôme, propose un concept, puis une mission.
+
+1. [Le bon test ne ment pas](histoires/01.le-bon-test-ne-ment-pas/enonce.md) : Mutation Testing, et le test qui n'attend pas
+2. [Le bon test, on le lit](histoires/02.le-bon-test-on-le-lit/enonce.md) : Test Data Builders et assertions métier
+3. [Le bon test, parfois, ne s'écrit pas à la main](histoires/03.le-bon-test-ne-secrit-pas-a-la-main/enonce.md) : Approval Testing, refactoring et nouvelle fonctionnalité
+4. [Le bon test couvre ce que tu n'as pas pensé à tester](histoires/04.le-bon-test-couvre-ce-que-tu-nas-pas-pense-a-tester/enonce.md) : Property-Based Testing, jusqu'à Postgres
+5. [Le bon test protège l'architecture](histoires/05.le-bon-test-protege-larchitecture/enonce.md) : fitness functions
+
 ## Le code
 | Projet | Rôle |
 |---|---|
@@ -179,6 +188,16 @@ cd src/back
 dotnet test Bouchonnois.Tests   # unitaires, sans Docker
 dotnet test Bouchonnois.slnx    # tous, Docker démarré
 ```
+
+## Lancer Stryker
+L'outil s'installe une seule fois : `dotnet tool install -g dotnet-stryker`
+
+```bash
+cd src/back/Bouchonnois.Tests
+dotnet stryker --open-report
+```
+
+⚠️ Toujours depuis `src/back/Bouchonnois.Tests`. Lancé depuis `src/back`, `Stryker` trouve la solution et ajoute les tests d'intégration : un Postgres démarre pour chaque mutant, et l'analyse passe d'environ une minute à beaucoup plus.
 
 ## Origine
 Repris du [Refactoring du Bouchonnois](https://github.com/ythirion/refactoring-du-bouchonnois) et de l'atelier [Le bon chasseur, le mauvais chasseur, et le bon test](https://github.com/ythirion/le-bon-chasseur-le-mauvais-chasseur-et-le-bon-test).
