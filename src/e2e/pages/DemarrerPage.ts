@@ -12,7 +12,7 @@ export class DemarrerPage {
   readonly refus: Locator
 
   constructor(private readonly page: Page) {
-    this.refus = page.locator('.refus')
+    this.refus = page.getByRole('alert')
   }
 
   async ouvrir(): Promise<this> {
@@ -22,7 +22,7 @@ export class DemarrerPage {
 
   async demarrer({ terrain, galinettes, chasseurs }: NouvellePartie): Promise<PartiePage> {
     await this.page.getByLabel('Terrain de chasse').fill(terrain)
-    await this.page.locator('.champ-court input').first().fill(String(galinettes))
+    await this.page.getByLabel('Galinettes').fill(String(galinettes))
 
     for (const [rang, { nom, balles }] of chasseurs.entries()) {
       if (rang > 0) {

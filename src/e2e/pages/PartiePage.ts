@@ -11,7 +11,7 @@ export class PartiePage {
     this.titre = page.getByRole('heading', { level: 1 })
     this.statut = page.locator('.partie-entete .badge')
     this.journal = page.locator('.journal')
-    this.refus = page.locator('.refus')
+    this.refus = page.getByRole('alert')
   }
 
   chasseur(nom: string): Locator {
