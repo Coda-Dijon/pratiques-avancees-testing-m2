@@ -3,7 +3,7 @@ routeAlias: conclusion
 codeSlide: true
 ---
 
-# 8 questions à se poser devant un test
+# 9 questions à se poser devant un test
 
 <div class="flex items-center gap-12">
 
@@ -17,6 +17,7 @@ codeSlide: true
 6. Quand il échoue, me dit-il **où** chercher ?
 7. Mon **fake** répond-il comme le vrai ?
 8. Qui n'arriverait pas à **se servir** de ce qu'il déclare bon ?
+9. Sa règle vient-elle du **métier**, ou du code ?
 
 </div>
 
@@ -39,6 +40,7 @@ codeSlide: true
 - Casser une ligne du métier : combien de rouges ?
 - Chercher les tests **ignorés**, et ceux sans assertion
 - Un `await` oublié doit casser la compilation
+- Un test écrit par une **IA** : la règle est-elle la bonne ?
 
 </Checklist>
 
@@ -73,7 +75,7 @@ codeSlide: true
 
 <div class="flex items-center gap-6 mt-3">
 
-<div class="accent-badge">Pas seize : deux, cette semaine</div>
+<div class="accent-badge">Pas dix-sept : deux, cette semaine</div>
 
 <a href="https://github.com/Coda-Dijon/pratiques-avancees-testing-m2/blob/main/docs/checklist-pour-lundi.md" target="_blank" class="text-sm">La version à cocher, avec les commandes ↗</a>
 

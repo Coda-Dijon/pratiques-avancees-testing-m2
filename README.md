@@ -184,6 +184,7 @@ Chaque histoire part d'un symptôme, propose un concept, puis une mission.
 6. [Le bon test va jusqu'au bout](histoires/06.le-bon-test-va-jusquau-bout/enonce.md) : tests de bout en bout, avec Playwright
 7. [Le bon test tient parole](histoires/07.le-bon-test-tient-parole/enonce.md) : contrats entre services, avec Pact
 8. [Le bon test n'oublie personne](histoires/08.le-bon-test-noublie-personne/enonce.md) : accessibilité, avec Playwright et axe
+9. [Le test généré par IA ne se croit pas sur parole](histoires/09.le-test-genere-par-ia-ne-se-croit-pas-sur-parole/enonce.md) : juger une suite générée, puis améliorer le prompt
 
 Et pour la suite, dans ta propre base de tests : [ta checklist pour lundi](docs/checklist-pour-lundi.md)
 
