@@ -4,6 +4,7 @@ import * as api from '../api'
 import { Badge } from '../Badge'
 import { Heure, Jour, parJour } from '../Moment'
 import { RejoindreLaPartie } from '../RejoindreLaPartie'
+import { Refus } from '../Refus'
 import { bagarre, coupDeFeu } from '../sons'
 import { compter, useTitre } from '../texte'
 import { useJournal } from '../useJournal'
@@ -53,7 +54,7 @@ export function PartiePage() {
     return (
       <>
         <h1>Partie de chasse</h1>
-        {refus ? <p className="refus">{refus}</p> : <p>Chargement...</p>}
+        {refus ? <Refus message={refus} /> : <p>Chargement...</p>}
         <Link to="/">Revenir aux parties de chasse</Link>
       </>
     )
@@ -91,7 +92,7 @@ export function PartiePage() {
         )}
       </div>
 
-      {refus && <p className="refus">{refus}</p>}
+      {refus && <Refus message={refus} />}
 
       <div className="colonnes">
         <section>

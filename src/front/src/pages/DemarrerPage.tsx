@@ -1,6 +1,7 @@
 import { type FormEvent, useState } from 'react'
 import { useNavigate } from 'react-router'
 import { demarrer, messageDe } from '../api'
+import { Refus } from '../Refus'
 import { useTitre } from '../texte'
 
 type Ligne = { cle: number; nom: string; nbBalles: string }
@@ -48,8 +49,9 @@ export function DemarrerPage() {
             <input id="terrain" value={terrain} required onChange={(e) => setTerrain(e.target.value)} />
           </div>
           <div className="champ champ-court">
-            <span className="libelle">Galinettes</span>
+            <label htmlFor="galinettes">Galinettes</label>
             <input
+              id="galinettes"
               type="number"
               value={nbGalinettes}
               required
@@ -81,7 +83,12 @@ export function DemarrerPage() {
                   onChange={(e) => modifier(chasseur.cle, { nbBalles: e.target.value })}
                 />
               </div>
-              <button type="button" className="bouton-icone" onClick={() => retirer(chasseur.cle)}>
+              <button
+                type="button"
+                className="bouton-icone"
+                aria-label={`Retirer ${chasseur.nom || 'ce chasseur'}`}
+                onClick={() => retirer(chasseur.cle)}
+              >
                 <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2">
                   <path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3" />
                 </svg>
@@ -93,7 +100,7 @@ export function DemarrerPage() {
           </button>
         </fieldset>
 
-        {refus && <p className="refus">{refus}</p>}
+        {refus && <Refus message={refus} />}
         <button type="submit" className="bouton bouton-principal">
           Démarrer la partie
         </button>

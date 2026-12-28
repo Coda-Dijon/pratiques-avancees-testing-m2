@@ -1,13 +1,13 @@
 import { useEffect, useState } from 'react'
-import { Link, useNavigate } from 'react-router'
+import { Link } from 'react-router'
 import { listerLesParties, messageDe, type ResumeDePartie } from '../api'
 import { Badge } from '../Badge'
 import { Heure, Jour, memeJour, parJour } from '../Moment'
+import { Refus } from '../Refus'
 import { compter, useTitre } from '../texte'
 
 export function PartiesPage() {
   useTitre('Les parties de chasse')
-  const navigate = useNavigate()
   const [parties, setParties] = useState<ResumeDePartie[]>()
   const [erreur, setErreur] = useState<string>()
 
@@ -30,7 +30,7 @@ export function PartiesPage() {
         <img src="/chasseur.webp" alt="" />
       </section>
 
-      {erreur && <p className="refus">{erreur}</p>}
+      {erreur && <Refus message={erreur} />}
       {parties?.length === 0 && <p className="vide">Aucune partie pour l'instant : les galinettes sont tranquilles.</p>}
 
       {parJour(parties ?? [], (partie) => partie.debut).map(([jour, partiesDuJour]) => (
@@ -40,9 +40,11 @@ export function PartiesPage() {
           </h2>
           <div className="parties">
             {partiesDuJour.map((partie) => (
-              <div key={partie.id} className="carte carte-partie" onClick={() => navigate(`/parties/${partie.id}`)}>
+              <div key={partie.id} className="carte carte-partie">
                 <div className="carte-entete">
-                  <h3>{partie.terrain}</h3>
+                  <h3>
+                    <Link to={`/parties/${partie.id}`}>{partie.terrain}</Link>
+                  </h3>
                   <Badge status={partie.status} />
                 </div>
                 <p>
