@@ -362,7 +362,9 @@ codeSlide: true
 
 # Toutes les combinaisons, d'un coup
 
-```csharp {all}
+`Combination()` vient de `Verify` : on lui donne des **valeurs** pour chaque paramètre, elle appelle le code avec **tous les croisements** possibles.
+
+```csharp {all|4|5-7|3}
 [Fact]
 public Task PrixDuPermis()
     => Combination(captureExceptions: true).Verify(
@@ -372,13 +374,19 @@ public Task PrixDuPermis()
         [true, false]);
 ```
 
-<div class="mt-8 text-lg">
+<div class="mt-4 space-y-1">
 
-5 × 2 × 2 = **20 cas**, dans un seul fichier à relire. `captureExceptions` garde aussi les exceptions levées : un refus est un résultat comme un autre.
+1. **Le code à exécuter** : une lambda, avec un paramètre par liste
+2. **Les valeurs** : une liste par paramètre, dans le même ordre
+3. `captureExceptions` : un refus est un résultat comme un autre, on le garde
 
 </div>
 
-<div class="accent-badge mt-6">Choisis les valeurs aux frontières, pas au hasard</div>
+<div class="accent-badge mt-4">5 × 2 × 2 = 20 cas, une ligne chacun, dans un seul fichier à relire</div>
+
+<!--
+Choisir les valeurs aux frontières, pas au hasard : 15, 16, 17 et 18 ans plutôt que 20, 30 et 40.
+-->
 
 ---
 layout: atelier
