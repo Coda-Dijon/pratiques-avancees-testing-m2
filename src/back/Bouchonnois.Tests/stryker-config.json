@@ -1,5 +1,8 @@
 {
   "stryker-config": {
-    "project": "Bouchonnois.csproj"
+    "project": "Bouchonnois.csproj",
+    "project-info": {
+      "name": "github.com/Coda-Dijon/pratiques-avancees-testing-m2"
+    }
   }
 }
