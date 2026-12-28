@@ -1,7 +1,4 @@
 # Pratiques avancées de testing
-
-[![Pratiques avancées de testing : le bon chasseur, le mauvais chasseur, et le bon test](img/cover.webp)](https://coda-dijon.github.io/pratiques-avancees-testing-m2/)
-
 [![CI](https://github.com/Coda-Dijon/pratiques-avancees-testing-m2/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Coda-Dijon/pratiques-avancees-testing-m2/actions/workflows/ci.yml)
 [![Slides](https://github.com/Coda-Dijon/pratiques-avancees-testing-m2/actions/workflows/slides.yml/badge.svg?branch=main)](https://github.com/Coda-Dijon/pratiques-avancees-testing-m2/actions/workflows/slides.yml)
 [![Quality Gate](https://sonarcloud.io/api/project_badges/measure?project=coda-school_pratiques-avancees-testing-m2&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=coda-school_pratiques-avancees-testing-m2)
@@ -14,6 +11,7 @@
 [![EcoIndex](https://img.shields.io/badge/EcoIndex-%E2%89%A5%2085-2f9e44)](https://github.com/Coda-Dijon/pratiques-avancees-testing-m2/actions/workflows/ci.yml)
 [![Licence](https://img.shields.io/github/license/Coda-Dijon/pratiques-avancees-testing-m2)](LICENSE)
 
+[![Pratiques avancées de testing : le bon chasseur, le mauvais chasseur, et le bon test](img/cover.webp)](https://coda-dijon.github.io/pratiques-avancees-testing-m2/)
 > "Le mauvais test, il assert un truc, il passe au vert. Le bon test, il assert un truc, il passe au vert… mais c'est un bon test."
 
 Module de M2 Architecture / Développement logiciel, sur 5 jours, avec un seul fil rouge : le système de gestion des parties de chasse du Bouchonnois.
