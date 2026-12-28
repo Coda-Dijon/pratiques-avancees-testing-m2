@@ -1,3 +1,4 @@
+using Bouchonnois.Domain;
 using Bouchonnois.Queries;
 using Bouchonnois.Repository;
 using Dapper;

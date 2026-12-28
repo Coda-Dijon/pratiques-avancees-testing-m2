@@ -1,6 +1,7 @@
 using Bouchonnois;
 using Bouchonnois.Api;
 using Bouchonnois.Api.Journal;
+using Bouchonnois.Domain;
 using Bouchonnois.Repository;
 using Bouchonnois.Service;
 using Scalar.AspNetCore;

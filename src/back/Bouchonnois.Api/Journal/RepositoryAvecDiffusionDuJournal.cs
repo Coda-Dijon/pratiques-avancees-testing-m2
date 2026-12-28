@@ -1,5 +1,4 @@
 using Bouchonnois.Domain;
-using Bouchonnois.Repository;
 using Microsoft.AspNetCore.SignalR;
 
 namespace Bouchonnois.Api.Journal;

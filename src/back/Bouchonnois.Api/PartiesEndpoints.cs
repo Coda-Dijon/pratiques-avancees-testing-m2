@@ -1,6 +1,6 @@
+using Bouchonnois.Domain;
 using Bouchonnois.Domain.Exceptions;
 using Bouchonnois.Queries;
-using Bouchonnois.Repository;
 using Bouchonnois.Service;
 
 namespace Bouchonnois.Api;

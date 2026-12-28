@@ -1,6 +1,5 @@
 using System.Text.Json;
 using Bouchonnois.Domain;
-using Bouchonnois.Repository;
 using Bouchonnois.Tables;
 using FsCheck;
 using FsCheck.Fluent;
