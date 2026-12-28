@@ -7,6 +7,7 @@ image: /01.le-bon-test-ne-ment-pas/tests-dont-lie.webp
 ---
 layout: atelier
 enonce: histoires/01, partie 1
+lien: 01.le-bon-test-ne-ment-pas/enonce.md#ta-mission-partie-1
 ---
 
 # Un test, en apparence propre
@@ -274,6 +275,7 @@ public void EchoueAvecUnChasseurNayantPlusDeBalles()
 ---
 layout: atelier
 enonce: histoires/01, partie 2
+lien: 01.le-bon-test-ne-ment-pas/enonce.md#ta-mission-partie-2--la-chasse-aux-mutants
 ---
 
 # La chasse aux mutants
@@ -326,6 +328,7 @@ enonce: histoires/01, partie 2
 ---
 layout: atelier
 enonce: histoires/01, partie 3
+lien: 01.le-bon-test-ne-ment-pas/enonce.md#ta-mission-partie-3--le-test-qui-nattend-pas
 ---
 
 # Rouge ou vert ?

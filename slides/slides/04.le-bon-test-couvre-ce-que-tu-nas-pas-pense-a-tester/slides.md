@@ -38,6 +38,7 @@ layout: statement
 ---
 layout: atelier
 enonce: histoires/04, partie 1
+lien: 04.le-bon-test-couvre-ce-que-tu-nas-pas-pense-a-tester/enonce.md#ta-mission-partie-1
 ---
 
 # De l'exemple à la règle
@@ -300,6 +301,7 @@ layout: section
 ---
 layout: atelier
 enonce: histoires/04, partie 2
+lien: 04.le-bon-test-couvre-ce-que-tu-nas-pas-pense-a-tester/enonce.md#ta-mission-partie-2--écrire-tes-premières-propriétés
 ---
 
 # Tes premières propriétés
@@ -388,6 +390,7 @@ Pour un groupe, la question à poser : « qu'est-ce qu'un groupe plus simple ? �
 ---
 layout: atelier
 enonce: histoires/04, partie 3
+lien: 04.le-bon-test-couvre-ce-que-tu-nas-pas-pense-a-tester/enonce.md#ta-mission-partie-3--laisse-la-machine-chercher
 ---
 
 # Laisse la machine chercher
@@ -465,6 +468,7 @@ private static readonly Gen<int> AucunOuMoins =
 ---
 layout: atelier
 enonce: histoires/04, partie 4
+lien: 04.le-bon-test-couvre-ce-que-tu-nas-pas-pense-a-tester/enonce.md#ta-mission-partie-4--aller-retour-avec-postgres
 ---
 
 # Aller-retour avec Postgres

@@ -28,7 +28,7 @@ Si une histoire est masquée, son lien dans le sommaire de l'introduction renvoi
 Trois slides sont masquées par défaut dans `slides/rituels/` : une reprise sur l'histoire 1, une sur l'histoire 3, et un ticket de sortie. À afficher où elles servent, en début ou en fin de séance.
 
 ## Bon à savoir
-- Les slides à bande jaune (`layout: atelier`) sont les moments où les étudiants travaillent
+- Les slides à bande jaune (`layout: atelier`) sont les moments où les étudiants travaillent. `lien` mène à la bonne partie de l'énoncé sur GitHub : si un titre de partie change dans l'énoncé, l'ancre est à mettre à jour
 - Les slides à bande verte (`layout: correction`) suivent un atelier et montrent un court extrait du corrigé. Le code complet est dans la branche `solution`, au tag `histoire-N-fin`
 - Les notes sont dans la vue présentateur (`/presenter/`) : démos, relances, plans B, et une durée indicative par atelier
 - Les images sont dans `public/`, un dossier par histoire

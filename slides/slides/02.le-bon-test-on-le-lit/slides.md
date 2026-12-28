@@ -68,6 +68,7 @@ public class PartieDeChasseServiceTests
 ---
 layout: atelier
 enonce: histoires/02, partie 1
+lien: 02.le-bon-test-on-le-lit/enonce.md#ta-mission-partie-1
 ---
 
 # Chronomètre-toi
@@ -315,6 +316,7 @@ at PartieDeChasseAssertions.ContientLeChasseurAvec(...)
 ---
 layout: atelier
 enonce: histoires/02, partie 2
+lien: 02.le-bon-test-on-le-lit/enonce.md#ta-mission-partie-2--rendre-le-fichier-lisible
 ---
 
 # Rendre le fichier lisible

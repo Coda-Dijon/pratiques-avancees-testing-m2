@@ -124,6 +124,7 @@ public async Task DéroulerUnePartie()
 ---
 layout: atelier
 enonce: histoires/03, partie 1
+lien: 03.le-bon-test-ne-secrit-pas-a-la-main/enonce.md#ta-mission-partie-1
 ---
 
 # D'où vient cette chaîne ?
@@ -286,6 +287,7 @@ On modifie le fichier `.verified.txt` à la main et on relance.
 ---
 layout: atelier
 enonce: histoires/03, partie 2
+lien: 03.le-bon-test-ne-secrit-pas-a-la-main/enonce.md#ta-mission-partie-2--approuver-ce-qui-mérite-de-lêtre
 ---
 
 # Approuver ce qui mérite de l'être
@@ -391,6 +393,7 @@ Choisir les valeurs aux frontières, pas au hasard : 15, 16, 17 et 18 ans plutô
 ---
 layout: atelier
 enonce: histoires/03, partie 3
+lien: 03.le-bon-test-ne-secrit-pas-a-la-main/enonce.md#ta-mission-partie-3--capturer-avant-de-toucher
 ---
 
 # Capturer avant de toucher
@@ -512,6 +515,7 @@ Les refus d'abord, le cas normal à la fin, sans imbrication
 ---
 layout: atelier
 enonce: histoires/03, partie 4
+lien: 03.le-bon-test-ne-secrit-pas-a-la-main/enonce.md#ta-mission-partie-4--refactorer-sous-protection
 ---
 
 # Refactorer sous protection
@@ -560,6 +564,7 @@ Aucun fichier approuvé n'a bougé. Puis, dans un commit à part :
 ---
 layout: atelier
 enonce: histoires/03, partie 5
+lien: 03.le-bon-test-ne-secrit-pas-a-la-main/enonce.md#ta-mission-partie-5--un-chasseur-rejoint-la-partie
 ---
 
 # Un chasseur rejoint la partie
