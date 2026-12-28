@@ -1,5 +1,14 @@
 # Pratiques avancées de testing
 
+[![CI](https://github.com/Coda-Dijon/pratiques-avancees-testing-m2/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Coda-Dijon/pratiques-avancees-testing-m2/actions/workflows/ci.yml)
+[![Slides](https://github.com/Coda-Dijon/pratiques-avancees-testing-m2/actions/workflows/slides.yml/badge.svg?branch=main)](https://github.com/Coda-Dijon/pratiques-avancees-testing-m2/actions/workflows/slides.yml)
+[![Quality Gate](https://sonarcloud.io/api/project_badges/measure?project=coda-school_pratiques-avancees-testing-m2&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=coda-school_pratiques-avancees-testing-m2)
+[![Couverture](https://sonarcloud.io/api/project_badges/measure?project=coda-school_pratiques-avancees-testing-m2&metric=coverage)](https://sonarcloud.io/summary/new_code?id=coda-school_pratiques-avancees-testing-m2)
+[![Mutation Testing](https://img.shields.io/endpoint?style=flat&url=https%3A%2F%2Fbadge-api.stryker-mutator.io%2Fgithub.com%2FCoda-Dijon%2Fpratiques-avancees-testing-m2%2Fmain)](https://dashboard.stryker-mutator.io/reports/github.com/Coda-Dijon/pratiques-avancees-testing-m2/main)
+[![EcoIndex](https://img.shields.io/badge/EcoIndex-%E2%89%A5%2085-2f9e44)](https://github.com/Coda-Dijon/pratiques-avancees-testing-m2/actions/workflows/ci.yml)
+[![Licence](https://img.shields.io/github/license/Coda-Dijon/pratiques-avancees-testing-m2)](LICENSE)
+<!-- À décommenter avec le numéro du projet, voir docs/ci.md : [![CodeScene](https://codescene.io/projects/NUMERO/status-badges/average-code-health)](https://codescene.io/projects/NUMERO) -->
+
 > "Le mauvais test, il assert un truc, il passe au vert. Le bon test, il assert un truc, il passe au vert… mais c'est un bon test."
 
 Module de M2 Architecture / Développement logiciel, sur 5 jours, avec un seul fil rouge : le système de gestion des parties de chasse du Bouchonnois.
@@ -162,6 +171,8 @@ Chaque histoire part d'un symptôme, propose un concept, puis une mission.
 ## Les slides
 Un deck, une section par histoire, dans [`slides/`](slides/README.md) : `cd slides && npm install && npm run slides`
 
+En ligne : https://coda-dijon.github.io/pratiques-avancees-testing-m2/
+
 ## Le code
 | Projet | Rôle |
 |---|---|
@@ -192,6 +203,13 @@ dotnet test Bouchonnois.Tests   # unitaires, sans Docker
 dotnet test Bouchonnois.slnx    # tous, Docker démarré
 ```
 
+Et pour le front :
+
+```bash
+cd src/front
+npm test
+```
+
 ## Lancer Stryker
 L'outil s'installe une seule fois : `dotnet tool install -g dotnet-stryker`
 
@@ -201,6 +219,9 @@ dotnet stryker --open-report
 ```
 
 ⚠️ Toujours depuis `src/back/Bouchonnois.Tests`. Lancé depuis `src/back`, `Stryker` trouve la solution et ajoute les tests d'intégration : un Postgres démarre pour chaque mutant, et l'analyse passe d'environ une minute à beaucoup plus.
+
+## L'intégration continue
+Ce qui tourne, quand, et comment l'installer : [`docs/ci.md`](docs/ci.md). Une fois le dépôt cloné, `npm install` à la racine active les hooks Git.
 
 ## Origine
 Repris du [Refactoring du Bouchonnois](https://github.com/ythirion/refactoring-du-bouchonnois) et de l'atelier [Le bon chasseur, le mauvais chasseur, et le bon test](https://github.com/ythirion/le-bon-chasseur-le-mauvais-chasseur-et-le-bon-test).
