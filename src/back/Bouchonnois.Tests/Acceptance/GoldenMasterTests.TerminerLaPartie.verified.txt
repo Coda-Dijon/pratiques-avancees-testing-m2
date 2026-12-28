@@ -1,0 +1,6 @@
+﻿{
+  Partie inconnue: NullReferenceException | rien n'est sauvegardé,
+  EnCours        : ok | Terminée, terrain : 3, Bernard : 8 balles et 0 galinettes, journal : 09:00 - La partie de chasse est terminée, vainqueur : Brocouille,
+  Apéro          : ok | Terminée, terrain : 3, Bernard : 8 balles et 0 galinettes, journal : 09:00 - La partie de chasse est terminée, vainqueur : Brocouille,
+  Terminée       : QuandCestFiniCestFini | rien n'est sauvegardé
+}

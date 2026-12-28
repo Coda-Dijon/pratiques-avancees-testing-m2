@@ -1,0 +1,6 @@
+﻿{
+  Partie inconnue: LaPartieDeChasseNexistePas | rien n'est sauvegardé,
+  EnCours        : LaChasseEstDéjàEnCours | rien n'est sauvegardé,
+  Apéro          : ok | EnCours, terrain : 3, Bernard : 8 balles et 0 galinettes, journal : 09:00 - Reprise de la chasse,
+  Terminée       : QuandCestFiniCestFini | rien n'est sauvegardé
+}

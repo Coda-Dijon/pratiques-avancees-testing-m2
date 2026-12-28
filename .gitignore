@@ -42,3 +42,6 @@ dist
 *.local
 # Couverture du front
 coverage/
+
+# Verify
+*.received.*

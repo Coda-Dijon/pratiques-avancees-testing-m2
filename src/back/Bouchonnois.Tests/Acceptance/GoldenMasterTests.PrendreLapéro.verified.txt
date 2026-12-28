@@ -1,0 +1,6 @@
+﻿{
+  Partie inconnue: LaPartieDeChasseNexistePas | rien n'est sauvegardé,
+  EnCours        : ok | Apéro, terrain : 3, Bernard : 8 balles et 0 galinettes, journal : 09:00 - Petit apéro,
+  Apéro          : OnEstDéjàEnTrainDePrendreLapéro | rien n'est sauvegardé,
+  Terminée       : OnPrendPasLapéroQuandLaPartieEstTerminée | rien n'est sauvegardé
+}
