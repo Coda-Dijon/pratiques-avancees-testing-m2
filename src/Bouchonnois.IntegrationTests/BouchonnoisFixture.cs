@@ -20,8 +20,8 @@ public class BouchonnoisFixture : WebApplicationFactory<Program>, IAsyncLifetime
 
     public DateTime Maintenant { get; set; } = new(2024, 4, 25, 9, 0, 0);
 
-    public PostgresPartieDeChasseRepository Repository
-        => Services.GetRequiredService<PostgresPartieDeChasseRepository>();
+    public IPartieDeChasseRepository Repository
+        => Services.GetRequiredService<IPartieDeChasseRepository>();
 
     public Task InitializeAsync() => _postgres.StartAsync();
 

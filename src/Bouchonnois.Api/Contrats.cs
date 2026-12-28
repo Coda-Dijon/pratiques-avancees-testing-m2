@@ -14,17 +14,27 @@ public record PartieDémarrée(Guid Id);
 
 public record PartieFinie(string Vainqueur);
 
-public record RésuméDePartie(Guid Id, string Terrain, int NbGalinettes, string Status, int NbChasseurs);
-
-public record DétailDePartie(Guid Id, TerrainDeChasse Terrain, string Status, List<ÉtatDuChasseur> Chasseurs)
+public record DétailDePartie(
+    Guid Id,
+    TerrainDeChasse Terrain,
+    string Status,
+    List<ÉtatDuChasseur> Chasseurs,
+    DateTime Debut)
 {
     public static DétailDePartie Depuis(PartieDeChasse partie)
         => new(
             partie.Id,
             new TerrainDeChasse(partie.Terrain.Nom, partie.Terrain.NbGalinettes),
             partie.Status.ToString(),
-            partie.Chasseurs.Select(c => new ÉtatDuChasseur(c.Nom, c.BallesRestantes, c.NbGalinettes)).ToList()
+            partie.Chasseurs.Select(c => new ÉtatDuChasseur(c.Nom, c.BallesRestantes, c.NbGalinettes)).ToList(),
+            partie.Events.Min(e => e.Date)
         );
+}
+
+public record Événement(DateTime Date, string Message)
+{
+    public static IReadOnlyList<Événement> ToJournal(PartieDeChasse partie)
+        => partie.Events.Select(e => new Événement(e.Date, e.Message)).ToList();
 }
 
 public record ÉtatDuChasseur(string Nom, int BallesRestantes, int NbGalinettes);

@@ -6,7 +6,7 @@ namespace Bouchonnois.IntegrationTests;
 [Collection(BouchonnoisCollection.Nom)]
 public class PostgresPartieDeChasseRepositoryTests(BouchonnoisFixture bouchonnois)
 {
-    private readonly PostgresPartieDeChasseRepository _repository = bouchonnois.Repository;
+    private readonly IPartieDeChasseRepository _repository = bouchonnois.Repository;
 
     [Fact]
     public async Task RelitUnePartieSauvegardée()

@@ -1,6 +1,7 @@
 using System.Net;
 using System.Net.Http.Json;
 using Bouchonnois.Api;
+using Bouchonnois.Queries;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Bouchonnois.IntegrationTests;
@@ -46,17 +47,26 @@ public class PartiesApiTests
         Check.That(partie.Chasseurs).ContainsExactly(
             new ÉtatDuChasseur("Dédé", 19, 0),
             new ÉtatDuChasseur("Robert", 11, 1));
+        Check.That(partie.Debut).IsEqualTo(new DateTime(2024, 4, 25, 9, 0, 0));
+
+        var journal = await _client.GetFromJsonAsync<List<Événement>>($"/parties/{id}/journal");
+        Check.That(journal).HasSize(6);
+        Check.That(journal![1]).IsEqualTo(new Événement(new DateTime(2024, 4, 25, 9, 10, 0), "Dédé tire"));
     }
 
     [Fact]
     public async Task ListerLesParties()
     {
         var id = await Démarrer();
+        await Après(90, () => Poster(id, "apero"));
 
         var parties = await _client.GetFromJsonAsync<List<RésuméDePartie>>("/parties");
 
         Check.That(parties!.Single(p => p.Id == id))
-            .IsEqualTo(new RésuméDePartie(id, "Pitibon sur Sauldre", 4, "EnCours", 2));
+            .IsEqualTo(new RésuméDePartie(
+                id, "Pitibon sur Sauldre", 4, "Apéro", 2,
+                Debut: new DateTime(2024, 4, 25, 9, 0, 0),
+                DernierEvenement: new DateTime(2024, 4, 25, 10, 30, 0)));
     }
 
     [Fact]

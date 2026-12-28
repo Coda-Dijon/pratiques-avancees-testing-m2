@@ -1,4 +1,6 @@
 <Solution>
+  <Project Path="Alerte.Api/Alerte.Api.csproj" />
+  <Project Path="Alerte.Tests/Alerte.Tests.csproj" />
   <Project Path="Bouchonnois.Api/Bouchonnois.Api.csproj" />
   <Project Path="Bouchonnois.Infrastructure/Bouchonnois.Infrastructure.csproj" />
   <Project Path="Bouchonnois.IntegrationTests/Bouchonnois.IntegrationTests.csproj" />

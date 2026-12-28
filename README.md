@@ -16,6 +16,7 @@ Ce qui est attendu du système a été clarifié pendant un atelier d'[Example M
 
 ## Pré-requis
 - [.NET 10](https://dotnet.microsoft.com/download)
+- [Node.js 24](https://nodejs.org/)
 - [Docker](https://www.docker.com/), démarré
 - Avant le premier jour, télécharger les images (plusieurs centaines de Mo) :
 
@@ -31,11 +32,14 @@ docker compose up --build
 
 | Quoi | Où |
 |---|---|
+| Application | http://localhost:3000 |
 | API | http://localhost:8080/parties |
+| Documentation de l'API ([Scalar](https://scalar.com/)) | http://localhost:8080/scalar |
 | Description OpenAPI | http://localhost:8080/openapi/v1.json |
+| Alerte aux habitants | http://localhost:8081/alertes, documentée sur http://localhost:8081/scalar |
 | Postgres | `localhost:5432`, base `bouchonnois`, utilisateur `bouchonnois`, mot de passe `galinette` |
 
-Démarrer une partie :
+Démarrer une partie sans passer par le front :
 
 ```bash
 curl -i http://localhost:8080/parties -H 'Content-Type: application/json' -d '{
@@ -46,14 +50,126 @@ curl -i http://localhost:8080/parties -H 'Content-Type: application/json' -d '{
 
 Pour repartir d'une base vide : `docker compose down --volumes` (efface toutes les parties de chasse).
 
+## L'architecture
+Du plus large au plus précis, avec les trois premiers niveaux du [modèle C4](https://c4model.com/).
+
+### Niveau 1 : le contexte
+Qui utilise le système, et pour quoi faire ?
+
+```mermaid
+flowchart LR
+    chasseur(["<b>Chasseur</b><br/>participe à une partie de chasse"]):::personne
+    habitant(["<b>Habitant</b><br/>veut sortir de chez lui sans danger"]):::personne
+    bouchonnois["<b>Système du Bouchonnois</b><br/>gère les parties de chasse<br/>et garde la trace de chaque événement"]:::systeme
+
+    chasseur -->|"démarre une partie, tire,<br/>prend l'apéro, suit le journal"| bouchonnois
+    habitant -->|"demande s'il peut sortir"| bouchonnois
+
+    classDef personne fill:#f2c14e,stroke:#1b3b32,color:#10241f
+    classDef systeme fill:#1b3b32,stroke:#10241f,color:#faf7f0
+    classDef conteneur fill:#2f6354,stroke:#10241f,color:#ffffff
+    classDef composant fill:#d5e8d4,stroke:#1b3b32,color:#10241f
+    classDef externe fill:#e4e0d5,stroke:#5c4033,color:#10241f
+```
+
+### Niveau 2 : les conteneurs
+Ce qui tourne quand on lance `docker compose up`.
+
+```mermaid
+flowchart TB
+    chasseur(["<b>Chasseur</b>"]):::personne
+    habitant(["<b>Habitant</b>"]):::personne
+
+    subgraph systeme["Système du Bouchonnois"]
+        front["<b>Front</b> :3000<br/>React, TypeScript"]:::conteneur
+        alerte["<b>Alerte.Api</b> :8081<br/>ASP.NET Core<br/>peut-on sortir sans danger ?"]:::conteneur
+        api["<b>Bouchonnois.Api</b> :8080<br/>ASP.NET Core, SignalR<br/>les parties de chasse"]:::conteneur
+        postgres[("<b>Postgres</b> :5432<br/>parties, chasseurs, events")]:::conteneur
+    end
+
+    chasseur -->|navigateur| front
+    habitant -->|HTTP| alerte
+    front -->|"HTTP + SignalR"| api
+    alerte -->|"HTTP : GET /parties"| api
+    api -->|SQL| postgres
+
+    classDef personne fill:#f2c14e,stroke:#1b3b32,color:#10241f
+    classDef systeme fill:#1b3b32,stroke:#10241f,color:#faf7f0
+    classDef conteneur fill:#2f6354,stroke:#10241f,color:#ffffff
+    classDef composant fill:#d5e8d4,stroke:#1b3b32,color:#10241f
+    classDef externe fill:#e4e0d5,stroke:#5c4033,color:#10241f
+```
+
+### Niveau 3 : les composants de `Bouchonnois.Api`
+Les flèches vont de l'appelant vers l'appelé, les pointillés de l'implémentation vers son interface.
+
+```mermaid
+flowchart TB
+    front["<b>Front</b>"]:::externe
+    alerte["<b>Alerte.Api</b>"]:::externe
+    postgres[("<b>Postgres</b>")]:::externe
+
+    subgraph api["Bouchonnois.Api"]
+        endpoints["<b>PartiesEndpoints</b><br/>les routes HTTP"]:::composant
+        diffusion["<b>RepositoryAvecDiffusionDuJournal</b><br/>diffuse le journal après chaque sauvegarde"]:::composant
+        hub["<b>JournalHub</b><br/>SignalR"]:::composant
+    end
+
+    subgraph metier["Bouchonnois"]
+        service["<b>PartieDeChasseService</b><br/>les cas d'utilisation"]:::composant
+        domaine["<b>PartieDeChasse</b><br/>Chasseur, Terrain, Event"]:::composant
+        port{{"<b>IPartieDeChasseRepository</b>"}}:::composant
+    end
+
+    subgraph infra["Bouchonnois.Infrastructure"]
+        lecture["<b>PostgresPartieDeChasseQueryRepository</b><br/>la liste des parties"]:::composant
+        repository["<b>PostgresPartieDeChasseRepository</b><br/>Dapper, Mapster"]:::composant
+    end
+
+    front --> endpoints
+    alerte --> endpoints
+    endpoints --> service
+    endpoints -->|"via IPartieDeChasseQueryRepository"| lecture
+    endpoints -->|"détail et journal"| port
+    service --> domaine
+    service --> port
+    diffusion -.-> port
+    repository -.-> port
+    diffusion --> repository
+    diffusion --> hub
+    hub -->|"journal en direct"| front
+    lecture --> postgres
+    repository --> postgres
+
+    classDef personne fill:#f2c14e,stroke:#1b3b32,color:#10241f
+    classDef systeme fill:#1b3b32,stroke:#10241f,color:#faf7f0
+    classDef conteneur fill:#2f6354,stroke:#10241f,color:#ffffff
+    classDef composant fill:#d5e8d4,stroke:#1b3b32,color:#10241f
+    classDef externe fill:#e4e0d5,stroke:#5c4033,color:#10241f
+```
+
 ## Le code
 | Projet | Rôle |
 |---|---|
 | `src/Bouchonnois` | le métier et ses cas d'utilisation |
-| `src/Bouchonnois.Infrastructure` | la persistance Postgres |
-| `src/Bouchonnois.Api` | l'API ASP.NET Core |
-| `src/Bouchonnois.Tests` | les tests unitaires |
+| `src/Bouchonnois.Infrastructure` | la persistance Postgres : `Dapper` pour les requêtes, `Mapster` pour passer des tables au domaine |
+| `src/Bouchonnois.Api` | l'API ASP.NET Core, qui diffuse aussi le journal en direct avec `SignalR` |
+| `src/Alerte.Api` | un service pour les habitants : peut-on sortir de chez soi sans danger ? Il interroge l'API du Bouchonnois |
+| `front` | l'application en React, TypeScript et Vite |
+| `src/Bouchonnois.Tests` | les tests unitaires du métier |
+| `src/Alerte.Tests` | les tests unitaires du service d'alerte |
 | `src/Bouchonnois.IntegrationTests` | les tests de l'API et de la persistance, avec un vrai Postgres ([Testcontainers](https://dotnet.testcontainers.org/)) |
+
+## Développer le front
+Avec l'API démarrée :
+
+```bash
+cd front
+npm install
+npm run dev   # http://localhost:3000
+```
+
+Le conteneur `front` occupe le même port : arrête-le avant avec `docker compose stop front`.
 
 ## Lancer les tests
 ```bash

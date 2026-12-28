@@ -1,4 +1,5 @@
 using Bouchonnois.Domain.Exceptions;
+using Bouchonnois.Queries;
 using Bouchonnois.Repository;
 using Bouchonnois.Service;
 
@@ -10,7 +11,7 @@ public static class PartiesEndpoints
     {
         var parties = app.MapGroup("/parties").WithTags("Parties de chasse");
 
-        parties.MapGet("/", (ConsulterLesParties consulter) => consulter.Toutes());
+        parties.MapGet("/", (IPartieDeChasseQueryRepository repository) => repository.Toutes());
 
         parties.MapPost("/", async (DémarrerUnePartie demande, PartieDeChasseService service) =>
         {
@@ -27,6 +28,13 @@ public static class PartiesEndpoints
             var partie = await repository.GetById(id) ?? throw new LaPartieDeChasseNexistePas();
 
             return DétailDePartie.Depuis(partie);
+        });
+
+        parties.MapGet("/{id:guid}/journal", async (Guid id, IPartieDeChasseRepository repository) =>
+        {
+            var partie = await repository.GetById(id) ?? throw new LaPartieDeChasseNexistePas();
+
+            return Événement.ToJournal(partie);
         });
 
         parties.MapGet("/{id:guid}/status", (Guid id, PartieDeChasseService service) => service.ConsulterStatus(id));
