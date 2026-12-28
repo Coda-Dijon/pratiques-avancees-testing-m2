@@ -347,6 +347,45 @@ Shrunk:
 ```
 
 ---
+codeSlide: true
+---
+
+# Le shrinker : simplifier l'échec
+
+Une fonction qui reçoit une valeur et en propose de **plus simples**. FsCheck garde celles qui échouent encore, et recommence.
+
+```csharp {all|1|3|4-5|8}
+static IEnumerable<Réservation> PlusSimples(Réservation réservation)
+{
+    if (réservation.Places == 1) yield break; // plus rien à simplifier
+    yield return réservation with { Places = réservation.Places / 2 }; // un grand pas
+    yield return réservation with { Places = réservation.Places - 1 }; // un petit pas
+}
+
+Prop.ForAll(Arb.From(uneRéservation, PlusSimples), r => r.Places < 100)
+```
+
+```text
+Original: Réservation { Nom = Bernard, Places = 173 }
+Shrunk:   Réservation { Nom = Bernard, Places = 100 }
+```
+
+<div class="mt-3">
+
+- `int`, `string`, listes : fourni. Un générateur maison, avec `.ToArbitrary()` : **aucun shrinking**
+- Chaque proposition reste **valide**, et toujours **plus simple** : sinon, on tourne en rond
+
+</div>
+
+<!--
+Vraie sortie, mise en forme sur deux lignes. Sans shrinker, le même test s'arrête à la première valeur trouvée, par exemple 205.
+
+Dérouler à l'oral : 173 échoue. 86 passe, on l'écarte ; 172 échoue, on repart de 172... jusqu'à 100, dont les propositions (50 et 99) passent toutes les deux.
+
+Pour un groupe, la question à poser : « qu'est-ce qu'un groupe plus simple ? »
+-->
+
+---
 layout: atelier
 enonce: histoires/04, partie 3
 ---
