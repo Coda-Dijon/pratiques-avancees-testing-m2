@@ -1,0 +1,6 @@
+# Seulement les tests rapides : ni Docker, ni navigateur
+dotnet test src/back/Bouchonnois.Tests --nologo --verbosity quiet
+dotnet test src/back/Alerte.Tests --nologo --verbosity quiet
+if [ -d src/front/node_modules ]; then
+  npm --prefix src/front test
+fi

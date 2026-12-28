@@ -1,0 +1,15 @@
+{
+  "name": "pratiques-avancees-testing",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "prepare": "husky",
+    "changelog": "git-cliff --output CHANGELOG.md"
+  },
+  "devDependencies": {
+    "@commitlint/cli": "^21.3.0",
+    "@commitlint/config-conventional": "^21.3.0",
+    "git-cliff": "^2.14.2",
+    "husky": "^9.1.7"
+  }
+}
