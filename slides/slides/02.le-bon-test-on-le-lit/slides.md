@@ -363,6 +363,36 @@ public async Task AvecUnChasseurAyantDesBallesEtAssezDeGalinettesSurLeTerrain()
 <div class="accent-badge mt-6">Une seule des nombreuses solutions possibles : compare avec la tienne</div>
 
 ---
+layout: correction
+enonce: histoires/02, partie 2
+---
+
+# Derrière la phrase : un builder, une assertion
+
+```csharp
+public class ChasseurBuilder
+{
+    // Object Mothers
+    public static ChasseurBuilder Dédé() => new("Dédé", ballesRestantes: 20);
+    public static ChasseurBuilder Bernard() => new("Bernard", ballesRestantes: 8);
+
+    public ChasseurBuilder SansBalles()
+    {
+        _ballesRestantes = 0;
+        return this;
+    }
+}
+```
+
+```csharp
+internal static PartieDeChasse ContientLesGalinettes(this PartieDeChasse partieDeChasse, int nbGalinettes)
+{
+    Check.That(partieDeChasse.Terrain.NbGalinettes).IsEqualTo(nbGalinettes);
+    return partieDeChasse; // pour enchaîner la suite de la phrase
+}
+```
+
+---
 layout: section
 ---
 

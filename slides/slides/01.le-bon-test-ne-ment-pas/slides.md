@@ -298,6 +298,32 @@ image: /01.le-bon-test-ne-ment-pas/a-few-minutes-later.webp
 ---
 
 ---
+layout: correction
+enonce: histoires/01, partie 2
+---
+
+# Trois survivants, deux réponses
+
+**Un test à compléter** : personne ne vérifiait le message
+
+```diff
+- Check.ThatCode(chasseurInconnuVeutTirer).Throws<ChasseurInconnu>();
++ Check.ThatCode(chasseurInconnuVeutTirer)
++     .Throws<ChasseurInconnu>()
++     .WithMessage("Chasseur inconnu Chasseur inconnu");
+```
+
+**Du code à supprimer** : le muter ne change rien, car il ne sert à rien
+
+```diff
+- { Events = [] };          // le constructeur le fait déjà
+- var result = "";          // toujours remplacée ensuite
++ string result;
+```
+
+<div class="accent-badge mt-4">De 78 % à 100 % de mutants tués</div>
+
+---
 layout: atelier
 enonce: histoires/01, partie 3
 ---
@@ -321,6 +347,30 @@ public void TirerSurUnePartieInconnue()
 <!--
 Durée indicative : 20 min
 -->
+
+---
+layout: correction
+enonce: histoires/01, partie 3
+---
+
+# Vert ! Personne n'attend la `Task`
+
+```diff
+- service.Tirer(Guid.NewGuid(), "Bernard");
++ Check.ThatCode(() => service.Tirer(Guid.NewGuid(), "Bernard"))
++     .Throws<LaPartieDeChasseNexistePas>();
+```
+
+`Tirer` renvoie une `Task` en échec que personne n'observe : le test se termine, sans erreur.
+
+Avec `Microsoft.VisualStudio.Threading.Analyzers`, l'oubli ne compile plus :
+
+```text
+error VSTHRD110: Observe the awaitable result of this method call by awaiting it,
+assigning to a variable, or passing it to another method
+```
+
+<div class="accent-badge mt-4">Le feedback le moins cher : celui du compilateur</div>
 
 ---
 layout: section

@@ -53,6 +53,21 @@ Durée indicative : 15 min
 -->
 
 ---
+layout: correction
+enonce: histoires/04, partie 1
+---
+
+# Des exemples aux règles
+
+| L'exemple | La règle |
+|---|---|
+| Dédé, Bernard et Robert, 3 galinettes | **Quel que soit** le terrain avec des galinettes et le groupe de chasseurs armés, la partie démarre |
+| Bernard passe de 8 à 7 balles | **Quel que soit** le nombre de balles de départ, tirer en retire exactement une |
+| Un chasseur à 0 balle | **Quel que soit** le groupe, un seul chasseur sans balle suffit à empêcher le départ |
+
+<div class="accent-badge mt-8">Le prénom de Bernard n'a jamais compté</div>
+
+---
 layout: section
 ---
 
@@ -302,6 +317,36 @@ Durée indicative : 40 min
 -->
 
 ---
+layout: correction
+enonce: histoires/04, partie 2
+---
+
+# Tirer retire exactement une balle
+
+```csharp {all}
+[Property]
+public async Task<bool> RetireExactementUneBalle(NonEmptyString nom, PositiveInt ballesInitiales)
+{
+    var partieDeChasse = AvecUnePartieDeChasseExistante(
+        UnePartieDeChasseDuBouchonnois()
+            .SurUnTerrainRicheEnGalinettes()
+            .Avec(UnChasseurArmé(nom.Get, ballesInitiales.Get)));
+
+    await PartieDeChasseService.Tirer(partieDeChasse.Id, nom.Get);
+
+    return Repository.SavedPartieDeChasse()!.Chasseurs.Single().BallesRestantes == ballesInitiales.Get - 1;
+}
+```
+
+Avec `BallesRestantes -= 2`, le contre-exemple est réduit au plus simple :
+
+```text
+Falsifiable, after 1 test (1 shrink)
+Shrunk:
+(NonEmptyString "a", PositiveInt 1)
+```
+
+---
 layout: atelier
 enonce: histoires/04, partie 3
 ---
@@ -323,6 +368,62 @@ Mise en commun de 5 min : chaque équipe lit son plus petit contre-exemple.
 -->
 
 ---
+layout: correction
+enonce: histoires/04, partie 3
+---
+
+# Deux bugs que personne ne cherchait
+
+**Un chasseur à -41 balles** démarre la partie, et tire sans jamais en manquer
+
+```diff
+- if (chasseur.nbBalles == 0)
++ if (chasseur.nbBalles <= 0)
+```
+
+**Deux Raymond** : seul le premier tire, le second garde toutes ses balles
+
+```text
+Shrunk:
+seq [struct ("Raymond", 5); struct ("Raymond", 5)]
+TasPlusDeBallesMonVieuxChasseALaMain
+```
+
+```csharp
+if (partieDeChasse.Chasseurs.DistinctBy(c => c.Nom).Count() != partieDeChasse.Chasseurs.Count)
+{
+    throw new ImpossibleDeDémarrerUnePartieAvecDesHomonymes();
+}
+```
+
+<!--
+Le second n'est pas qu'un bug : que veut-on faire de deux Raymond ? C'est une question au métier.
+-->
+
+---
+layout: correction
+enonce: histoires/04, partie 3
+---
+
+# La propriété mentait, elle aussi
+
+`Stryker` trouve deux survivants, dont celui-ci :
+
+```diff
+- if (chasseur.nbBalles <= 0)
++ if (chasseur.nbBalles < 0)
+```
+
+Entre -1000 et 0, le générateur ne tirait presque jamais 0. On insiste sur la frontière :
+
+```csharp
+private static readonly Gen<int> AucunOuMoins =
+    Gen.OneOf(Gen.Constant(0), Gen.Choose(-1000, -1));
+```
+
+<div class="accent-badge mt-6">Un générateur se teste, lui aussi</div>
+
+---
 layout: atelier
 enonce: histoires/04, partie 4
 ---
@@ -342,6 +443,54 @@ Durée indicative : 30 min
 
 Docker doit tourner. Plan B : faire la partie mapping seule, puis montrer la suite sur un poste.
 -->
+
+---
+layout: correction
+enonce: histoires/04, partie 4
+---
+
+# Deux écarts, deux décisions
+
+```csharp {all}
+[Property(MaxTest = 50)]
+public Property SauvegarderPuisRelireNePerdRien()
+    => Prop.ForAll(UnePartie, async partie =>
+    {
+        await _repository.Save(partie);
+
+        VérifierQueRienNeChange(partie, await _repository.GetById(partie.Id));
+    });
+```
+
+<div class="grid grid-cols-2 gap-6 mt-4">
+
+<div>
+
+**Corrigé** : un `\0` dans un nom
+
+```text
+22021: invalid byte sequence
+for encoding "UTF8": 0x00
+```
+
+Un utilisateur peut l'envoyer : l'API répond maintenant 400, plus 500
+
+</div>
+
+<div>
+
+**Accepté** : la précision des dates
+
+```text
+Relue    : 21:08:14.209873
+Attendue : 21:08:14.2098733
+```
+
+Personne ne départage deux tirs à 100 nanosecondes, et on l'écrit à côté du générateur
+
+</div>
+
+</div>
 
 ---
 layout: section

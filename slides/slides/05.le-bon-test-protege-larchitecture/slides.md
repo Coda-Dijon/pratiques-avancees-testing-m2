@@ -176,6 +176,31 @@ Le résultat surprend presque tout le monde. Laisser chercher 5 minutes avant d'
 -->
 
 ---
+layout: correction
+enonce: histoires/05, partie 2
+---
+
+# Verte, malgré le `using`
+
+```csharp {all}
+[Fact]
+public void LeDomaineNeDépendDeRien()
+    => Types().That().Are(LeDomaine).Should()
+        .NotDependOnAny(LesServices).AndShould()
+        .NotDependOnAny(LInfrastructure).AndShould()
+        .NotDependOnAny(LApi)
+        .Vérifier();
+```
+
+ArchUnitNET lit le code **compilé** : un `using` inutilisé n'y laisse aucune trace.
+
+Avec un vrai couplage, une propriété de type `PartieDeChasseService`, elle devient rouge :
+
+```text
+Bouchonnois.Domain.PartieDeChasse does depend on "Bouchonnois.Service.PartieDeChasseService"
+```
+
+---
 layout: atelier
 enonce: histoires/05, partie 3
 ---
@@ -192,6 +217,30 @@ enonce: histoires/05, partie 3
 <!--
 Durée indicative : 40 min
 -->
+
+---
+layout: correction
+enonce: histoires/05, partie 3
+---
+
+# L'API ne parle pas à la base
+
+Le SQL du collègue pressé **compile** : `Dapper` et `Npgsql` arrivent dans l'API via l'infrastructure.
+
+```csharp {all}
+[Fact]
+public void LApiNAccèdePasAuxDonnéesElleMême()
+    => Types().That().Are(LApi).Should()
+        .NotDependOnAny(LAccèsAuxDonnées)
+        .Vérifier();
+```
+
+| Frontière | Protégée par |
+|---|---|
+| Le métier n'utilise ni l'infrastructure, ni l'API | le compilateur |
+| Le domaine n'utilise pas les services | la règle : même projet |
+| L'API n'utilise ni `Dapper` ni `Npgsql` | la règle : dépendance transitive |
+
 ---
 layout: atelier
 enonce: histoires/05, partie 4
@@ -210,6 +259,30 @@ Que se passe-t-il quand **aucune** méthode n'est concernée ?
 <!--
 Durée indicative : 25 min
 -->
+
+---
+layout: correction
+enonce: histoires/05, partie 4
+---
+
+# Le `void` de l'async, et la règle sans sujet
+
+```csharp
+public void UneMéthodeGetRenvoieQuelqueChose()
+    => LesMéthodes().HaveNameMatching("^Get[A-Z]").Should()
+        .NotHaveReturnType(typeof(void)).AndShould()
+        .NotHaveReturnType(typeof(Task)) // le void de l'async
+        .Vérifier();
+
+// Aucune méthode Is ou Has aujourd'hui : la règle attend la première
+public void UneMéthodeIsOuHasRenvoieUnBooléen()
+    => LesMéthodes().HaveNameMatching("^(Is|Has)[A-Z]").Should()
+        .HaveReturnType(typeof(bool))
+        .WithoutRequiringPositiveResults()
+        .Vérifier();
+```
+
+Sans cette dernière option, une règle qui ne concerne aucune méthode **échoue** : la librairie refuse un vert qui n'a rien vérifié.
 
 ---
 layout: section

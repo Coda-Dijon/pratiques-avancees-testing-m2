@@ -320,6 +320,37 @@ Le test est fiable - mais pas très lisible : duplication, `try / catch` vide, m
 </div>
 
 ---
+layout: correction
+enonce: histoires/03, partie 2
+---
+
+# Ce que `Verify` a approuvé
+
+```csharp
+await PartieDeChasseService.Demarrer(command.Terrain, command.Chasseurs);
+
+await Verify(Repository.SavedPartieDeChasse()).DontScrubDateTimes();
+```
+
+```text {all|2|7}
+{
+  Id: Guid_1,
+  Chasseurs: [ ... ],
+  Terrain: { Nom: Pitibon sur Sauldre, NbGalinettes: 3 },
+  Events: [
+    {
+      Date: 2024-06-06 14:50:45 Utc,
+      Message: La partie de chasse commence à Pitibon sur Sauldre avec Dédé (20 balles), ...
+```
+
+- `Guid_1` : la valeur change à chaque lancement, `Verify` la remplace
+- La date, elle, est figée par le test : `DontScrubDateTimes` la garde sous contrôle
+
+<!--
+Extrait condensé du fichier `AvecPlusieursChasseurs.verified.txt`.
+-->
+
+---
 layout: statement
 ---
 
@@ -368,6 +399,39 @@ Durée indicative : 35 min
 
 Ne pas dévoiler les lignes surprenantes. Demander : « lis-moi la ligne 1 de chaque fichier ».
 Mise en commun de 5 min avant la partie 4 : corrige-t-on, ou approuve-t-on ?
+-->
+
+---
+layout: correction
+enonce: histoires/03, partie 3
+---
+
+# 32 cas, et deux surprises
+
+```csharp {all}
+[Fact]
+public Task TirerSurUneGalinette()
+    => Combination().Verify(
+        (situation, galinettes, balles, chasseur) => Exécuter(
+            situation, galinettes, balles, (service, id) => service.TirerSurUneGalinette(id, chasseur)),
+        Situations, Galinettes, Balles, QuiTire);
+```
+
+`TerminerLaPartie` a oublié de vérifier que la partie existe : l'API répond 500
+
+```text
+Partie inconnue: NullReferenceException | rien n'est sauvegardé
+```
+
+Sur un terrain vide, on ne regarde plus si c'est l'apéro, et rien n'est tracé
+
+```text
+Apéro, 0, 8, Bernard: TasTropPicoléMonVieuxTasRienTouché | rien n'est sauvegardé
+```
+
+<!--
+Ces deux cas étaient là avec 100 % de couverture et 100 % de mutants tués : aucun des deux outils ne voit du code manquant.
+On approuve quand même, puis on corrige dans un commit à part.
 -->
 
 ---
@@ -454,6 +518,37 @@ enonce: histoires/03, partie 4
 <!--
 Durée indicative : 35 min
 -->
+
+---
+layout: correction
+enonce: histoires/03, partie 4
+---
+
+# Refactorer, puis corriger
+
+```csharp
+var partieDeChasse = await _repository.GetById(id);
+
+if (partieDeChasse == null)
+{
+    throw new LaPartieDeChasseNexistePas();
+}
+
+var chasseurQuiTire = await ChasseurQuiPeutTirer(partieDeChasse, chasseur, "tire");
+
+chasseurQuiTire.BallesRestantes--;
+partieDeChasse.Events.Add(new Event(_timeProvider(), $"{chasseur} tire"));
+
+await _repository.Save(partieDeChasse);
+```
+
+Aucun fichier approuvé n'a bougé. Puis, dans un commit à part :
+
+```diff
+- Partie inconnue: NullReferenceException | rien n'est sauvegardé
++ Partie inconnue: LaPartieDeChasseNexistePas | rien n'est sauvegardé
+```
+
 ---
 layout: atelier
 enonce: histoires/03, partie 5
@@ -474,6 +569,35 @@ Durée indicative : 40 min
 
 Si le temps manque, s'arrêter à l'API : le front est la première partie à couper.
 -->
+
+---
+layout: correction
+enonce: histoires/03, partie 5
+---
+
+# Raymond, avec des assertions métier
+
+```csharp {all}
+[Fact]
+public async Task QuandLaPartieEstEnCours()
+{
+    var partieDeChasse = AvecUnePartieDeChasseExistante(
+        UnePartieDeChasseDuBouchonnois()
+            .SurUnTerrainRicheEnGalinettes()
+            .Avec(Dédé(), Bernard())
+    );
+
+    await PartieDeChasseService.RejoindreLaPartie(partieDeChasse.Id, Raymond, 6);
+
+    Repository.SavedPartieDeChasse()!
+        .ContientLeChasseurAvec(Raymond, ballesRestantes: 6, galinettes: 0)
+        .ContientLeChasseurAvec(Chasseurs.Dédé, ballesRestantes: 20, galinettes: 0)
+        .ContientLeChasseurAvec(Chasseurs.Bernard, ballesRestantes: 8, galinettes: 0)
+        .AÉmisLÉvénement(Now, "Raymond rejoint la partie avec 6 balles");
+}
+```
+
+<div class="accent-badge mt-4">Peu de faits, tous nommables : pas besoin d'Approval Test</div>
 
 ---
 layout: section

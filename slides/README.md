@@ -29,5 +29,6 @@ Trois slides sont masquées par défaut dans `slides/rituels/` : une reprise sur
 
 ## Bon à savoir
 - Les slides à bande jaune (`layout: atelier`) sont les moments où les étudiants travaillent
+- Les slides à bande verte (`layout: correction`) suivent un atelier et montrent un court extrait du corrigé. Le code complet est dans la branche `solutions/` de l'histoire
 - Les notes sont dans la vue présentateur (`/presenter/`) : démos, relances, plans B, et une durée indicative par atelier
 - Les images sont dans `public/`, un dossier par histoire
