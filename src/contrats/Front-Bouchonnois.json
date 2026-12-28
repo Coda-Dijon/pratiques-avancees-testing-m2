@@ -1,0 +1,359 @@
+{
+  "consumer": {
+    "name": "Front"
+  },
+  "interactions": [
+    {
+      "description": "la liste des parties",
+      "pending": false,
+      "providerStates": [
+        {
+          "name": "une partie en cours"
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "path": "/parties"
+      },
+      "response": {
+        "body": {
+          "content": [
+            {
+              "debut": "2024-04-25T09:00:00",
+              "dernierEvenement": "2024-04-25T09:00:00",
+              "id": "7d3c1f0e-5a0b-4c1d-9e2f-3b6a8c9d0e1f",
+              "nbChasseurs": 2,
+              "nbGalinettes": 4,
+              "status": "EnCours",
+              "terrain": "Pitibon sur Sauldre"
+            }
+          ],
+          "contentType": "application/json",
+          "encoded": false
+        },
+        "headers": {
+          "Content-Type": [
+            "application/json"
+          ]
+        },
+        "matchingRules": {
+          "body": {
+            "$": {
+              "combine": "AND",
+              "matchers": [
+                {
+                  "match": "type",
+                  "min": 1
+                }
+              ]
+            },
+            "$[*].debut": {
+              "combine": "AND",
+              "matchers": [
+                {
+                  "match": "regex",
+                  "regex": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}"
+                }
+              ]
+            },
+            "$[*].dernierEvenement": {
+              "combine": "AND",
+              "matchers": [
+                {
+                  "match": "regex",
+                  "regex": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}"
+                }
+              ]
+            },
+            "$[*].id": {
+              "combine": "AND",
+              "matchers": [
+                {
+                  "match": "regex",
+                  "regex": "[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}"
+                }
+              ]
+            },
+            "$[*].nbChasseurs": {
+              "combine": "AND",
+              "matchers": [
+                {
+                  "match": "integer"
+                }
+              ]
+            },
+            "$[*].nbGalinettes": {
+              "combine": "AND",
+              "matchers": [
+                {
+                  "match": "integer"
+                }
+              ]
+            },
+            "$[*].status": {
+              "combine": "AND",
+              "matchers": [
+                {
+                  "match": "equality"
+                }
+              ]
+            },
+            "$[*].terrain": {
+              "combine": "AND",
+              "matchers": [
+                {
+                  "match": "type"
+                }
+              ]
+            }
+          }
+        },
+        "status": 200
+      },
+      "type": "Synchronous/HTTP"
+    },
+    {
+      "description": "le détail d'une partie",
+      "pending": false,
+      "providerStates": [
+        {
+          "name": "une partie en cours",
+          "params": {
+            "id": "7d3c1f0e-5a0b-4c1d-9e2f-3b6a8c9d0e1f"
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "path": "/parties/7d3c1f0e-5a0b-4c1d-9e2f-3b6a8c9d0e1f"
+      },
+      "response": {
+        "body": {
+          "content": {
+            "chasseurs": [
+              {
+                "ballesRestantes": 20,
+                "nbGalinettes": 0,
+                "nom": "Dédé"
+              }
+            ],
+            "debut": "2024-04-25T09:00:00",
+            "status": "EnCours",
+            "terrain": {
+              "nbGalinettes": 4,
+              "nom": "Pitibon sur Sauldre"
+            }
+          },
+          "contentType": "application/json",
+          "encoded": false
+        },
+        "headers": {
+          "Content-Type": [
+            "application/json"
+          ]
+        },
+        "matchingRules": {
+          "body": {
+            "$.chasseurs": {
+              "combine": "AND",
+              "matchers": [
+                {
+                  "match": "type",
+                  "min": 1
+                }
+              ]
+            },
+            "$.chasseurs[*].ballesRestantes": {
+              "combine": "AND",
+              "matchers": [
+                {
+                  "match": "integer"
+                }
+              ]
+            },
+            "$.chasseurs[*].nbGalinettes": {
+              "combine": "AND",
+              "matchers": [
+                {
+                  "match": "integer"
+                }
+              ]
+            },
+            "$.chasseurs[*].nom": {
+              "combine": "AND",
+              "matchers": [
+                {
+                  "match": "type"
+                }
+              ]
+            },
+            "$.debut": {
+              "combine": "AND",
+              "matchers": [
+                {
+                  "match": "regex",
+                  "regex": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}"
+                }
+              ]
+            },
+            "$.status": {
+              "combine": "AND",
+              "matchers": [
+                {
+                  "match": "equality"
+                }
+              ]
+            },
+            "$.terrain.nbGalinettes": {
+              "combine": "AND",
+              "matchers": [
+                {
+                  "match": "integer"
+                }
+              ]
+            },
+            "$.terrain.nom": {
+              "combine": "AND",
+              "matchers": [
+                {
+                  "match": "type"
+                }
+              ]
+            }
+          }
+        },
+        "status": 200
+      },
+      "type": "Synchronous/HTTP"
+    },
+    {
+      "description": "un tir pendant l'apéro",
+      "pending": false,
+      "providerStates": [
+        {
+          "name": "une partie à l'apéro",
+          "params": {
+            "id": "7d3c1f0e-5a0b-4c1d-9e2f-3b6a8c9d0e1f"
+          }
+        }
+      ],
+      "request": {
+        "body": {
+          "content": {
+            "chasseur": "Dédé"
+          },
+          "contentType": "application/json",
+          "encoded": false
+        },
+        "headers": {
+          "Content-Type": [
+            "application/json"
+          ]
+        },
+        "method": "POST",
+        "path": "/parties/7d3c1f0e-5a0b-4c1d-9e2f-3b6a8c9d0e1f/tirer"
+      },
+      "response": {
+        "body": {
+          "content": {
+            "detail": "On tire pas pendant l'apéro"
+          },
+          "contentType": "application/json",
+          "encoded": false
+        },
+        "headers": {
+          "Content-Type": [
+            "application/problem+json"
+          ]
+        },
+        "matchingRules": {
+          "body": {
+            "$.detail": {
+              "combine": "AND",
+              "matchers": [
+                {
+                  "match": "type"
+                }
+              ]
+            }
+          }
+        },
+        "status": 409
+      },
+      "type": "Synchronous/HTTP"
+    },
+    {
+      "description": "une partie à démarrer",
+      "pending": false,
+      "request": {
+        "body": {
+          "content": {
+            "chasseurs": [
+              {
+                "nbBalles": 20,
+                "nom": "Dédé"
+              }
+            ],
+            "terrain": {
+              "nbGalinettes": 4,
+              "nom": "Pitibon sur Sauldre"
+            }
+          },
+          "contentType": "application/json",
+          "encoded": false
+        },
+        "headers": {
+          "Content-Type": [
+            "application/json"
+          ]
+        },
+        "method": "POST",
+        "path": "/parties"
+      },
+      "response": {
+        "body": {
+          "content": {
+            "id": "7d3c1f0e-5a0b-4c1d-9e2f-3b6a8c9d0e1f"
+          },
+          "contentType": "application/json",
+          "encoded": false
+        },
+        "headers": {
+          "Content-Type": [
+            "application/json"
+          ]
+        },
+        "matchingRules": {
+          "body": {
+            "$.id": {
+              "combine": "AND",
+              "matchers": [
+                {
+                  "match": "regex",
+                  "regex": "[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}"
+                }
+              ]
+            }
+          }
+        },
+        "status": 201
+      },
+      "type": "Synchronous/HTTP"
+    }
+  ],
+  "metadata": {
+    "pact-js": {
+      "version": "17.1.6"
+    },
+    "pactRust": {
+      "ffi": "0.5.14",
+      "models": "1.3.18"
+    },
+    "pactSpecification": {
+      "version": "4.0"
+    }
+  },
+  "provider": {
+    "name": "Bouchonnois"
+  }
+}

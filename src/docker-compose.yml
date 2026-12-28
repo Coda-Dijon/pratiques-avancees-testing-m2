@@ -48,5 +48,30 @@ services:
     depends_on:
       - api
 
+  # Seulement avec le profil `contrats` : qui attend quoi de qui, et qui l'a vérifié
+  pact-broker:
+    image: pactfoundation/pact-broker:3
+    profiles: [ contrats ]
+    environment:
+      PACT_BROKER_DATABASE_URL: sqlite:////tmp/pact-broker.sqlite3
+    ports:
+      - "9292:9292"
+    healthcheck:
+      test: [ "CMD-SHELL", "wget -q -O - http://127.0.0.1:9292/diagnostic/status/heartbeat" ]
+      interval: 2s
+      timeout: 3s
+      retries: 20
+
+  pact:
+    image: pactfoundation/pact-cli:1
+    profiles: [ contrats ]
+    environment:
+      PACT_BROKER_BASE_URL: http://pact-broker:9292
+    volumes:
+      - ./contrats:/contrats
+    depends_on:
+      pact-broker:
+        condition: service_healthy
+
 volumes:
   parties-de-chasse:

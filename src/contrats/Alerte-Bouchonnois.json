@@ -1,0 +1,206 @@
+{
+  "consumer": {
+    "name": "Alerte"
+  },
+  "interactions": [
+    {
+      "description": "la liste des parties, avec une partie en cours",
+      "pending": false,
+      "providerStates": [
+        {
+          "name": "une partie en cours"
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "path": "/parties"
+      },
+      "response": {
+        "body": {
+          "content": [
+            {
+              "status": "EnCours",
+              "terrain": "Pitibon sur Sauldre"
+            }
+          ],
+          "contentType": "application/json",
+          "encoded": false
+        },
+        "headers": {
+          "Content-Type": [
+            "application/json"
+          ]
+        },
+        "matchingRules": {
+          "body": {
+            "$": {
+              "combine": "AND",
+              "matchers": [
+                {
+                  "match": "type",
+                  "min": 1
+                }
+              ]
+            },
+            "$[*].status": {
+              "combine": "AND",
+              "matchers": [
+                {
+                  "match": "equality"
+                }
+              ]
+            },
+            "$[*].terrain": {
+              "combine": "AND",
+              "matchers": [
+                {
+                  "match": "type"
+                }
+              ]
+            }
+          }
+        },
+        "status": 200
+      },
+      "transport": "http",
+      "type": "Synchronous/HTTP"
+    },
+    {
+      "description": "la liste des parties, avec une partie terminée",
+      "pending": false,
+      "providerStates": [
+        {
+          "name": "une partie terminée"
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "path": "/parties"
+      },
+      "response": {
+        "body": {
+          "content": [
+            {
+              "status": "Terminée",
+              "terrain": "Pitibon sur Sauldre"
+            }
+          ],
+          "contentType": "application/json",
+          "encoded": false
+        },
+        "headers": {
+          "Content-Type": [
+            "application/json"
+          ]
+        },
+        "matchingRules": {
+          "body": {
+            "$": {
+              "combine": "AND",
+              "matchers": [
+                {
+                  "match": "type",
+                  "min": 1
+                }
+              ]
+            },
+            "$[*].status": {
+              "combine": "AND",
+              "matchers": [
+                {
+                  "match": "equality"
+                }
+              ]
+            },
+            "$[*].terrain": {
+              "combine": "AND",
+              "matchers": [
+                {
+                  "match": "type"
+                }
+              ]
+            }
+          }
+        },
+        "status": 200
+      },
+      "transport": "http",
+      "type": "Synchronous/HTTP"
+    },
+    {
+      "description": "la liste des parties, avec une partie à l'apéro",
+      "pending": false,
+      "providerStates": [
+        {
+          "name": "une partie à l'apéro"
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "path": "/parties"
+      },
+      "response": {
+        "body": {
+          "content": [
+            {
+              "status": "Apéro",
+              "terrain": "Pitibon sur Sauldre"
+            }
+          ],
+          "contentType": "application/json",
+          "encoded": false
+        },
+        "headers": {
+          "Content-Type": [
+            "application/json"
+          ]
+        },
+        "matchingRules": {
+          "body": {
+            "$": {
+              "combine": "AND",
+              "matchers": [
+                {
+                  "match": "type",
+                  "min": 1
+                }
+              ]
+            },
+            "$[*].status": {
+              "combine": "AND",
+              "matchers": [
+                {
+                  "match": "equality"
+                }
+              ]
+            },
+            "$[*].terrain": {
+              "combine": "AND",
+              "matchers": [
+                {
+                  "match": "type"
+                }
+              ]
+            }
+          }
+        },
+        "status": 200
+      },
+      "transport": "http",
+      "type": "Synchronous/HTTP"
+    }
+  ],
+  "metadata": {
+    "pactRust": {
+      "ffi": "0.5.13",
+      "mockserver": "2.2.7",
+      "models": "1.3.18"
+    },
+    "pactSpecification": {
+      "version": "4.0"
+    }
+  },
+  "provider": {
+    "name": "Bouchonnois"
+  }
+}
