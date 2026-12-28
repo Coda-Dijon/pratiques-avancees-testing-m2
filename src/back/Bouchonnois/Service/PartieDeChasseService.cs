@@ -73,56 +73,17 @@ namespace Bouchonnois.Service
                 throw new LaPartieDeChasseNexistePas();
             }
 
-            if (partieDeChasse.Terrain.NbGalinettes != 0)
-            {
-                if (partieDeChasse.Status != PartieStatus.Apéro)
-                {
-                    if (partieDeChasse.Status != PartieStatus.Terminée)
-                    {
-                        if (partieDeChasse.Chasseurs.Exists(c => c.Nom == chasseur))
-                        {
-                            var chasseurQuiTire = partieDeChasse.Chasseurs.Find(c => c.Nom == chasseur)!;
-
-                            if (chasseurQuiTire.BallesRestantes == 0)
-                            {
-                                partieDeChasse.Events.Add(new Event(_timeProvider(),
-                                    $"{chasseur} veut tirer sur une galinette -> T'as plus de balles mon vieux, chasse à la main"));
-                                await _repository.Save(partieDeChasse);
-
-                                throw new TasPlusDeBallesMonVieuxChasseALaMain();
-                            }
-
-                            chasseurQuiTire.BallesRestantes--;
-                            chasseurQuiTire.NbGalinettes++;
-                            partieDeChasse.Terrain.NbGalinettes--;
-                            partieDeChasse.Events.Add(new Event(_timeProvider(), $"{chasseur} tire sur une galinette"));
-                        }
-                        else
-                        {
-                            throw new ChasseurInconnu(chasseur);
-                        }
-                    }
-                    else
-                    {
-                        partieDeChasse.Events.Add(new Event(_timeProvider(),
-                            $"{chasseur} veut tirer -> On tire pas quand la partie est terminée"));
-                        await _repository.Save(partieDeChasse);
-
-                        throw new OnTirePasQuandLaPartieEstTerminée();
-                    }
-                }
-                else
-                {
-                    partieDeChasse.Events.Add(new Event(_timeProvider(),
-                        $"{chasseur} veut tirer -> On tire pas pendant l'apéro, c'est sacré !!!"));
-                    await _repository.Save(partieDeChasse);
-                    throw new OnTirePasPendantLapéroCestSacré();
-                }
-            }
-            else
+            if (partieDeChasse.Terrain.NbGalinettes == 0)
             {
                 throw new TasTropPicoléMonVieuxTasRienTouché();
             }
+
+            var chasseurQuiTire = await ChasseurQuiPeutTirer(partieDeChasse, chasseur, "veut tirer sur une galinette");
+
+            chasseurQuiTire.BallesRestantes--;
+            chasseurQuiTire.NbGalinettes++;
+            partieDeChasse.Terrain.NbGalinettes--;
+            partieDeChasse.Events.Add(new Event(_timeProvider(), $"{chasseur} tire sur une galinette"));
 
             await _repository.Save(partieDeChasse);
         }
@@ -136,50 +97,49 @@ namespace Bouchonnois.Service
                 throw new LaPartieDeChasseNexistePas();
             }
 
-            if (partieDeChasse.Status != PartieStatus.Apéro)
-            {
-                if (partieDeChasse.Status != PartieStatus.Terminée)
-                {
-                    if (partieDeChasse.Chasseurs.Exists(c => c.Nom == chasseur))
-                    {
-                        var chasseurQuiTire = partieDeChasse.Chasseurs.Find(c => c.Nom == chasseur)!;
+            var chasseurQuiTire = await ChasseurQuiPeutTirer(partieDeChasse, chasseur, "tire");
 
-                        if (chasseurQuiTire.BallesRestantes == 0)
-                        {
-                            partieDeChasse.Events.Add(new Event(_timeProvider(),
-                                $"{chasseur} tire -> T'as plus de balles mon vieux, chasse à la main"));
-                            await _repository.Save(partieDeChasse);
-
-                            throw new TasPlusDeBallesMonVieuxChasseALaMain();
-                        }
-
-                        partieDeChasse.Events.Add(new Event(_timeProvider(), $"{chasseur} tire"));
-                        chasseurQuiTire.BallesRestantes--;
-                    }
-                    else
-                    {
-                        throw new ChasseurInconnu(chasseur);
-                    }
-                }
-                else
-                {
-                    partieDeChasse.Events.Add(new Event(_timeProvider(),
-                        $"{chasseur} veut tirer -> On tire pas quand la partie est terminée"));
-                    await _repository.Save(partieDeChasse);
-
-                    throw new OnTirePasQuandLaPartieEstTerminée();
-                }
-            }
-            else
-            {
-                partieDeChasse.Events.Add(new Event(_timeProvider(),
-                    $"{chasseur} veut tirer -> On tire pas pendant l'apéro, c'est sacré !!!"));
-                await _repository.Save(partieDeChasse);
-
-                throw new OnTirePasPendantLapéroCestSacré();
-            }
+            chasseurQuiTire.BallesRestantes--;
+            partieDeChasse.Events.Add(new Event(_timeProvider(), $"{chasseur} tire"));
 
             await _repository.Save(partieDeChasse);
+        }
+
+        private async Task<Chasseur> ChasseurQuiPeutTirer(PartieDeChasse partieDeChasse, string nom, string action)
+        {
+            if (partieDeChasse.Status == PartieStatus.Apéro)
+            {
+                throw await Refuser(partieDeChasse,
+                    $"{nom} veut tirer -> On tire pas pendant l'apéro, c'est sacré !!!",
+                    new OnTirePasPendantLapéroCestSacré());
+            }
+
+            if (partieDeChasse.Status == PartieStatus.Terminée)
+            {
+                throw await Refuser(partieDeChasse,
+                    $"{nom} veut tirer -> On tire pas quand la partie est terminée",
+                    new OnTirePasQuandLaPartieEstTerminée());
+            }
+
+            var chasseur = partieDeChasse.Chasseurs.Find(c => c.Nom == nom) ?? throw new ChasseurInconnu(nom);
+
+            if (chasseur.BallesRestantes == 0)
+            {
+                throw await Refuser(partieDeChasse,
+                    $"{nom} {action} -> T'as plus de balles mon vieux, chasse à la main",
+                    new TasPlusDeBallesMonVieuxChasseALaMain());
+            }
+
+            return chasseur;
+        }
+
+        // Un refus laisse une trace dans le journal
+        private async Task<Exception> Refuser(PartieDeChasse partieDeChasse, string message, Exception refus)
+        {
+            partieDeChasse.Events.Add(new Event(_timeProvider(), message));
+            await _repository.Save(partieDeChasse);
+
+            return refus;
         }
 
         public async Task PrendreLapéro(Guid id)
