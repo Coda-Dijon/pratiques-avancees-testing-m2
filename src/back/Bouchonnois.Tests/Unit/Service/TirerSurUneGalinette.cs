@@ -114,4 +114,38 @@ public class TirerSurUneGalinette : PartieDeChasseServiceTest
         Repository.SavedPartieDeChasse()!
             .AÉmisLÉvénement(Now, "Chasseur inconnu veut tirer -> On tire pas quand la partie est terminée");
     }
+
+    [Fact]
+    public void EchoueCarOnEstEnApéroMêmeSansGalinetteSurLeTerrain()
+    {
+        var partieDeChasse = AvecUnePartieDeChasseExistante(
+            UnePartieDeChasseDuBouchonnois()
+                .SurUnTerrainSansGalinettes()
+                .Avec(Dédé(), Bernard(), Robert())
+                .EnPleinApéro()
+        );
+
+        var tirerEnPleinApéro = () => PartieDeChasseService.TirerSurUneGalinette(partieDeChasse.Id, "Bernard");
+
+        Check.ThatCode(tirerEnPleinApéro).Throws<OnTirePasPendantLapéroCestSacré>();
+        Repository.SavedPartieDeChasse()!
+            .AÉmisLÉvénement(Now, "Bernard veut tirer -> On tire pas pendant l'apéro, c'est sacré !!!");
+    }
+
+    [Fact]
+    public void EchoueCarLaPartieEstTerminéeMêmeSansGalinetteSurLeTerrain()
+    {
+        var partieDeChasse = AvecUnePartieDeChasseExistante(
+            UnePartieDeChasseDuBouchonnois()
+                .SurUnTerrainSansGalinettes()
+                .Avec(Dédé(), Bernard(), Robert())
+                .Terminée()
+        );
+
+        var tirerQuandTerminée = () => PartieDeChasseService.TirerSurUneGalinette(partieDeChasse.Id, "Bernard");
+
+        Check.ThatCode(tirerQuandTerminée).Throws<OnTirePasQuandLaPartieEstTerminée>();
+        Repository.SavedPartieDeChasse()!
+            .AÉmisLÉvénement(Now, "Bernard veut tirer -> On tire pas quand la partie est terminée");
+    }
 }

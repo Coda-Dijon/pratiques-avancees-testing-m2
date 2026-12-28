@@ -112,6 +112,8 @@ namespace Bouchonnois.Service
                 throw new LaPartieDeChasseNexistePas();
             }
 
+            await VérifierQueLaChasseEstEnCours(partieDeChasse, chasseur);
+
             if (partieDeChasse.Terrain.NbGalinettes == 0)
             {
                 throw new TasTropPicoléMonVieuxTasRienTouché();
@@ -136,6 +138,8 @@ namespace Bouchonnois.Service
                 throw new LaPartieDeChasseNexistePas();
             }
 
+            await VérifierQueLaChasseEstEnCours(partieDeChasse, chasseur);
+
             var chasseurQuiTire = await ChasseurQuiPeutTirer(partieDeChasse, chasseur, "tire");
 
             chasseurQuiTire.BallesRestantes--;
@@ -144,7 +148,7 @@ namespace Bouchonnois.Service
             await _repository.Save(partieDeChasse);
         }
 
-        private async Task<Chasseur> ChasseurQuiPeutTirer(PartieDeChasse partieDeChasse, string nom, string action)
+        private async Task VérifierQueLaChasseEstEnCours(PartieDeChasse partieDeChasse, string nom)
         {
             if (partieDeChasse.Status == PartieStatus.Apéro)
             {
@@ -159,7 +163,10 @@ namespace Bouchonnois.Service
                     $"{nom} veut tirer -> On tire pas quand la partie est terminée",
                     new OnTirePasQuandLaPartieEstTerminée());
             }
+        }
 
+        private async Task<Chasseur> ChasseurQuiPeutTirer(PartieDeChasse partieDeChasse, string nom, string action)
+        {
             var chasseur = partieDeChasse.Chasseurs.Find(c => c.Nom == nom) ?? throw new ChasseurInconnu(nom);
 
             if (chasseur.BallesRestantes == 0)
