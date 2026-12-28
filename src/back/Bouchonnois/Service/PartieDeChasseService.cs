@@ -195,6 +195,11 @@ namespace Bouchonnois.Service
         {
             var partieDeChasse = await _repository.GetById(id);
 
+            if (partieDeChasse == null)
+            {
+                throw new LaPartieDeChasseNexistePas();
+            }
+
             var classement = partieDeChasse
                 .Chasseurs
                 .GroupBy(c => c.NbGalinettes)

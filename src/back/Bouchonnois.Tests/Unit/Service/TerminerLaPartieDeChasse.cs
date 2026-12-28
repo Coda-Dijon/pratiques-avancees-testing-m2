@@ -94,6 +94,15 @@ public class TerminerLaPartieDeChasse : PartieDeChasseServiceTest
     }
 
     [Fact]
+    public void EchoueCarPartieNexistePas()
+    {
+        var terminerQuandPartieExistePas = () => PartieDeChasseService.TerminerLaPartie(Guid.NewGuid());
+
+        Check.ThatCode(terminerQuandPartieExistePas).Throws<LaPartieDeChasseNexistePas>();
+        Check.That(Repository.SavedPartieDeChasse()).IsNull();
+    }
+
+    [Fact]
     public void EchoueSiLaPartieDeChasseEstDéjàTerminée()
     {
         var partieDeChasse = AvecUnePartieDeChasseExistante(
