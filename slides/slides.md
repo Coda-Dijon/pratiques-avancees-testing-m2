@@ -64,5 +64,13 @@ src: ./slides/05.le-bon-test-protege-larchitecture/slides.md
 ---
 
 ---
+src: ./slides/06.le-bon-test-va-jusquau-bout/slides.md
+---
+
+---
+src: ./slides/07.le-bon-test-tient-parole/slides.md
+---
+
+---
 src: ./slides/conclusion/slides.md
 ---

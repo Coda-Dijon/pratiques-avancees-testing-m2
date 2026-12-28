@@ -75,8 +75,10 @@ layout: section
 3. <Link to="histoire-3">Le bon test, parfois, ne s'écrit pas à la main</Link> : Approval Testing
 4. <Link to="histoire-4">Le bon test couvre ce que tu n'as pas pensé à tester</Link> : Property-Based Testing
 5. <Link to="histoire-5">Le bon test protège l'architecture</Link> : fitness functions
+6. <Link to="histoire-6">Le bon test va jusqu'au bout</Link> : tests de bout en bout
+7. <Link to="histoire-7">Le bon test tient parole</Link> : contrats entre services
 
-Puis : contrats, tests de bout en bout, tests générés par IA, spécification formelle et CI
+Puis : accessibilité, tests générés par IA, spécification formelle et CI
 
 <div class="accent-badge mt-6">Un rendu individuel après le module</div>
 

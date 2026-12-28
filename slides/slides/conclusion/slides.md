@@ -3,7 +3,7 @@ routeAlias: conclusion
 codeSlide: true
 ---
 
-# 5 questions à se poser devant un test
+# 7 questions à se poser devant un test
 
 <div class="flex items-center gap-12">
 
@@ -14,28 +14,14 @@ codeSlide: true
 3. Est-ce que je vérifie ce qui compte, ou une liste **recopiée** à la main ?
 4. Ne couvre-t-il que les valeurs auxquelles **j'ai pensé** ?
 5. Qui protège la **structure** ?
+6. Quand il échoue, me dit-il **où** chercher ?
+7. Mon **fake** répond-il comme le vrai ?
 
 </div>
 
 <img src="/conclusion/win.webp" class="h-72 w-auto object-contain flex-shrink-0" />
 
 </div>
-
----
-layout: atelier
----
-
-# Retour sur nos risques
-
-Reprenez les risques trouvés pendant l'enquête sur le Bouchonnois.
-
-- Lesquels sont couverts aujourd'hui ? Par quelle technique ?
-- Lesquels restent sans réponse ?
-- Relis ton « Un bon test, c'est un test qui... » : que changes-tu ?
-
-<!--
-Durée indicative : 20 min
--->
 
 ---
 layout: statement
