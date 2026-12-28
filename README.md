@@ -196,6 +196,7 @@ En ligne : https://coda-dijon.github.io/pratiques-avancees-testing-m2/
 | `src/back/Alerte.Api` | un service pour les habitants : peut-on sortir de chez soi sans danger ? Il interroge l'API du Bouchonnois |
 | `src/front` | l'application en React, TypeScript et Vite |
 | `src/back/Bouchonnois.Tests` | les tests unitaires du métier |
+| `src/back/Bouchonnois.ArchitectureTests` | les règles d'architecture et les conventions de l'équipe |
 | `src/back/Alerte.Tests` | les tests unitaires du service d'alerte |
 | `src/back/Bouchonnois.IntegrationTests` | les tests de l'API et de la persistance, avec un vrai Postgres ([Testcontainers](https://dotnet.testcontainers.org/)) |
 
