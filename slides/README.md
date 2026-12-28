@@ -1,0 +1,33 @@
+# Slides du module
+Un seul deck [Slidev](https://sli.dev), dans le style du talk *Le bon chasseur, le mauvais chasseur, et le bon test*.
+
+```bash
+cd slides
+npm install
+npm run slides
+```
+
+## Choisir son déroulé
+[`slides.md`](slides.md) enchaîne les sections, une par dossier de [`slides/`](slides). C'est le seul fichier à modifier pour changer le déroulé :
+- **Changer l'ordre** : déplacer le bloc de la section
+- **Sauter une section** : ajouter `hide: true` à son bloc
+- **Remettre une section masquée** : enlever ce `hide: true`
+
+```yaml
+---
+src: ./slides/02.le-bon-test-on-le-lit/slides.md
+hide: true
+---
+```
+
+Pour aller directement à une section pendant la présentation, l'adresse suffit : `/introduction`, `/exploration`, `/anatomie`, `/histoire-1` à `/histoire-5`, `/conclusion`. Elle vient du `routeAlias` de la première slide de chaque dossier.
+
+Si une histoire est masquée, son lien dans le sommaire de l'introduction renvoie à la couverture : pense à retirer la ligne.
+
+## Les rituels
+Trois slides sont masquées par défaut dans `slides/rituels/` : une reprise sur l'histoire 1, une sur l'histoire 3, et un ticket de sortie. À afficher où elles servent, en début ou en fin de séance.
+
+## Bon à savoir
+- Les slides à bande jaune (`layout: atelier`) sont les moments où les étudiants travaillent
+- Les notes sont dans la vue présentateur (`/presenter/`) : démos, relances, plans B, et une durée indicative par atelier
+- Les images sont dans `public/`, un dossier par histoire

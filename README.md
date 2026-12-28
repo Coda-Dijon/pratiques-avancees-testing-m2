@@ -159,6 +159,9 @@ Chaque histoire part d'un symptôme, propose un concept, puis une mission.
 4. [Le bon test couvre ce que tu n'as pas pensé à tester](histoires/04.le-bon-test-couvre-ce-que-tu-nas-pas-pense-a-tester/enonce.md) : Property-Based Testing, jusqu'à Postgres
 5. [Le bon test protège l'architecture](histoires/05.le-bon-test-protege-larchitecture/enonce.md) : fitness functions
 
+## Les slides
+Un deck, une section par histoire, dans [`slides/`](slides/README.md) : `cd slides && npm install && npm run slides`
+
 ## Le code
 | Projet | Rôle |
 |---|---|
