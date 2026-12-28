@@ -260,6 +260,142 @@ RGAA-3.2.1 · color-contrast · .badge : Elements must meet minimum color contra
 <div class="accent-badge mt-6">Tout est vert. As-tu repris ton parcours sans souris ?</div>
 
 ---
+codeSlide: true
+---
+
+# Un test qui casse pour rien
+
+Un sélecteur CSS lie le test à l'**implémentation**, pas au **comportement**.
+
+```ts
+await page.locator('.champ-court input').first().fill('3')
+await page.locator('.bouton-principal').click()
+await page.locator('.carte > div:nth-child(2) h3').click()
+```
+
+<div class="mt-4 text-lg">
+
+Une classe renommée, et tout est rouge. Pourtant, **l'application fonctionne toujours**.
+
+</div>
+
+<div class="grid grid-cols-3 gap-4 mt-5 text-sm" v-click>
+
+<div class="bg-white p-4 border-t-5 border-[#1b3b32]">
+
+### Robuste
+
+Un sélecteur **ARIA** ne dépend pas du CSS
+
+</div>
+
+<div class="bg-white p-4 border-t-5 border-[#dd7a4c]">
+
+### Accessible
+
+Il oblige à écrire du HTML qui a du **sens**
+
+</div>
+
+<div class="bg-white p-4 border-t-5 border-[#f2c14e]">
+
+### Expressif
+
+Il dit ce que fait l'**utilisateur**
+
+</div>
+
+</div>
+
+<!--
+Reprendre un sélecteur CSS de leurs Page Objects : que se passe-t-il si on change la charte ?
+-->
+
+---
+codeSlide: true
+---
+
+# Quel sélecteur choisir ?
+
+<div class="text-sm mt-2">
+
+| | Sélecteur | Avec Playwright | Quand ? |
+|---|---|---|---|
+| **1** | Rôle et nom | `getByRole('button', { name: 'Tirer' })` | Toujours en premier |
+| **2** | Étiquette | `getByLabel('Galinettes')` | Un champ de formulaire |
+| **3** | Texte visible | `getByText('Aucune partie')` | Un contenu qui n'est ni un bouton, ni un lien |
+| **4** | Placeholder | `getByPlaceholder('Votre email')` | Un champ sans étiquette... à corriger |
+| **5** | Texte alternatif | `getByAltText('Logo')` | Une image |
+| **6** | Identifiant de test | `getByTestId('journal')` | En dernier recours |
+| ❌ | CSS, XPath | `locator('.bouton-principal')` | À éviter |
+
+</div>
+
+<div class="flex items-center gap-6 mt-4">
+
+<div class="accent-badge" v-click>Descendre d'une ligne, c'est se demander pourquoi</div>
+
+<a href="https://playwright.dev/docs/locators" target="_blank" class="text-sm">La documentation de Playwright ↗</a>
+
+</div>
+
+<!--
+Testing Library propose les mêmes sélecteurs, dans un ordre très proche : ce réflexe sert aussi pour les tests de composants.
+Le rôle vient du HTML : `<button>` a le rôle `button`, `<a href>` le rôle `link`, `<h1>` le rôle `heading`. Rien à ajouter.
+-->
+
+---
+codeSlide: true
+---
+
+# HTML testable, HTML accessible
+
+<div class="grid grid-cols-2 gap-6 mt-2">
+
+<div>
+
+```html
+<!-- getByLabel ne trouve rien -->
+<span>Galinettes</span>
+<input type="number" />
+
+<!-- getByLabel('Galinettes') -->
+<label for="galinettes">Galinettes</label>
+<input id="galinettes" type="number" />
+```
+
+</div>
+
+<div v-click>
+
+```html
+<!-- getByRole ne trouve pas de nom -->
+<button><svg>…</svg></button>
+
+<!-- getByRole('button', { name: … }) -->
+<button aria-label="Retirer Dédé">
+  <svg>…</svg>
+</button>
+```
+
+</div>
+
+</div>
+
+<div class="mt-6 text-lg" v-click>
+
+`getByRole` et `getByLabel` lisent la page **comme un lecteur d'écran** : par le rôle et le nom de chaque élément. S'ils ne trouvent pas ton bouton, lui non plus.
+
+</div>
+
+<div class="accent-badge mt-5" v-click>Tu testes ton front, et son accessibilité avec</div>
+
+<!--
+Chaque test front écrit ainsi vérifie déjà un peu l'accessibilité, sans test de plus.
+Ça ne remplace pas axe : ces sélecteurs ne voient ni les contrastes, ni l'ordre de lecture.
+-->
+
+---
 layout: atelier
 enonce: histoires/08, partie 2
 lien: 08.le-bon-test-noublie-personne/enonce.md#ta-mission-partie-2--ce-quaxe-ne-voit-pas

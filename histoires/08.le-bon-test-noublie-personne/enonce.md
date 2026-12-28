@@ -54,6 +54,20 @@ const { violations } = await new AxeBuilder({ page })
 
 3. Relis tes `Page Objects`. Lesquels passaient par une classe `CSS` ? Peux-tu maintenant y utiliser `getByRole` ou `getByLabel` ?
 
+### Quel sélecteur choisir ?
+Prends le premier de la liste qui convient :
+
+| | Sélecteur | Quand ? |
+|---|---|---|
+| 1 | `getByRole('button', { name: 'Tirer' })` | Toujours en premier : boutons, liens, titres, messages |
+| 2 | `getByLabel('Galinettes')` | Un champ de formulaire |
+| 3 | `getByText('Aucune partie')` | Un contenu qui n'est ni un bouton, ni un lien |
+| 4 | `getByPlaceholder(...)`, `getByAltText(...)` | Un champ sans étiquette (à corriger), une image |
+| 5 | `getByTestId('journal')` | En dernier recours |
+| ❌ | `locator('.bouton-principal')` | À éviter : le test casse dès qu'une classe change de nom |
+
+`getByRole` et `getByLabel` cherchent un élément par son **rôle** et son **nom**, comme un lecteur d'écran. S'ils ne trouvent pas ton bouton, lui non plus : en écrivant tes tests front ainsi, tu vérifies aussi leur accessibilité. Ils ne remplacent pas `axe`, qui voit par exemple les contrastes.
+
 ## Pour aller plus loin
 - Lance un vrai lecteur d'écran (`VoiceOver` sur Mac avec `Cmd + F5`, [`NVDA`](https://www.nvda-project.org/) sous Windows), ferme les yeux, et démarre une partie.
 - Réduis la fenêtre à 320 pixels de large, ou zoome à 400 %. Tout reste-t-il lisible ?
