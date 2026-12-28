@@ -1,0 +1,41 @@
+name: Mutation Testing
+
+# Trop lent pour chaque push : une fois par semaine, ou à la demande
+on:
+  schedule:
+    - cron: '0 5 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  stryker:
+    name: Stryker
+    if: github.event_name == 'workflow_dispatch' || github.repository == 'Coda-Dijon/pratiques-avancees-testing-m2'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      STRYKER_DASHBOARD_API_KEY: ${{ secrets.STRYKER_DASHBOARD_API_KEY }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: '10.0.x'
+      - run: dotnet tool install --global dotnet-stryker --version 5.2.0
+      # Depuis le projet de tests unitaires, sinon Stryker embarque les tests d'intégration
+      - name: Stryker
+        working-directory: src/back/Bouchonnois.Tests
+        run: |
+          rapports=(--reporter html --reporter markdown --reporter progress)
+          if [ -n "$STRYKER_DASHBOARD_API_KEY" ]; then
+            rapports+=(--reporter dashboard --version "$GITHUB_REF_NAME")
+          fi
+          dotnet stryker "${rapports[@]}"
+      - name: Résumé
+        run: cat src/back/Bouchonnois.Tests/StrykerOutput/*/reports/*.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: rapport-stryker
+          path: src/back/Bouchonnois.Tests/StrykerOutput/*/reports
+          retention-days: 30

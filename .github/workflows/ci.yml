@@ -1,0 +1,172 @@
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  DOTNET_NOLOGO: true
+  DOTNET_CLI_TELEMETRY_OPTOUT: true
+  DOTNET_VERSION: '10.0.x'
+  NODE_VERSION: '24'
+  HUSKY: 0
+
+jobs:
+  # 1. Le feedback rapide : tout part en parallèle
+  secrets:
+    name: Secrets (gitleaks)
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      # L'action officielle demande une licence pour une organisation, pas l'outil
+      - name: Tout l'historique
+        run: docker run --rm -v "$PWD:/repo" ghcr.io/gitleaks/gitleaks:v8.30.1 git /repo --redact --no-banner
+
+  commits:
+    name: Messages de commit
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+      - run: npm ci
+      - run: npx commitlint --from ${{ github.event.pull_request.base.sha }} --to ${{ github.event.pull_request.head.sha }} --verbose
+
+  back:
+    name: Back, build et tests unitaires
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: src/back
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: ${{ env.DOTNET_VERSION }}
+      - run: dotnet build Bouchonnois.slnx --configuration Release
+      - run: dotnet test Bouchonnois.Tests --no-build --configuration Release
+      - run: dotnet test Alerte.Tests --no-build --configuration Release
+
+  front:
+    name: Front, tests et build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: src/front
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+          cache-dependency-path: src/front/package-lock.json
+      - run: npm ci
+      - run: npm run test:coverage
+      - name: Typage et build
+        run: npm run build
+      - uses: actions/upload-artifact@v7
+        with:
+          name: couverture-front
+          path: src/front/coverage/lcov.info
+          retention-days: 1
+
+  # 2. Plus lent : seulement si le feedback rapide est vert
+  integration:
+    name: Intégration (Postgres) et Sonar
+    needs: [ back, front ]
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      # Absent sur un fork : les tests tournent, l'analyse Sonar est sautée
+      SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: ${{ env.DOTNET_VERSION }}
+      - uses: actions/download-artifact@v8
+        with:
+          name: couverture-front
+          path: src/front/coverage
+
+      - name: Démarrer l'analyse Sonar
+        if: env.SONAR_TOKEN != ''
+        run: |
+          dotnet tool install --tool-path "$RUNNER_TEMP/sonar" dotnet-sonarscanner --version 12.2.0
+          "$RUNNER_TEMP/sonar/dotnet-sonarscanner" begin \
+            /k:"coda-school_pratiques-avancees-testing-m2" \
+            /o:"coda-school" \
+            /d:sonar.host.url="https://sonarcloud.io" \
+            /d:sonar.token="$SONAR_TOKEN" \
+            /d:sonar.projectBaseDir="$GITHUB_WORKSPACE" \
+            /d:sonar.exclusions="slides/**,histoires/**,example-mapping/**,**/dist/**,**/coverage/**" \
+            /d:sonar.coverage.exclusions="*.js,**/*.test.ts,src/front/vite.config.ts" \
+            /d:sonar.cs.opencover.reportsPaths="**/coverage.opencover.xml" \
+            /d:sonar.cs.vstest.reportsPaths="**/*.trx" \
+            /d:sonar.javascript.lcov.reportPaths="src/front/coverage/lcov.info"
+
+      - run: dotnet build src/back/Bouchonnois.slnx --configuration Release
+      - name: Tous les tests, avec un vrai Postgres
+        run: >
+          dotnet test src/back/Bouchonnois.slnx --no-build --configuration Release
+          --collect:"XPlat Code Coverage;Format=opencover" --logger trx --results-directory TestResults
+
+      - name: Envoyer l'analyse Sonar
+        if: env.SONAR_TOKEN != ''
+        run: '"$RUNNER_TEMP/sonar/dotnet-sonarscanner" end /d:sonar.token="$SONAR_TOKEN"'
+
+  ecoindex:
+    name: EcoIndex
+    needs: [ back, front ]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - name: Démarrer l'application
+        run: docker compose -f src/docker-compose.yml up --detach --build front
+      - name: Démarrer une partie et lister les pages
+        run: .github/ecoindex-urls.sh http://localhost:3000 > ecoindex-urls.yaml
+      - name: GreenIT Analysis
+        id: greenit
+        uses: ythirion/greenit-analysis-action@v0.1.2
+        with:
+          url-file: ecoindex-urls.yaml
+          min-ecoindex: '85'
+          upload-report: 'false' # il ne publierait que le sommaire, sans le détail des pages
+      - name: Rapport complet, à ouvrir par results.html
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: rapport-ecoindex
+          path: ${{ runner.temp }}/greenit-analysis/output
+          retention-days: 30
+      - name: Résumé
+        if: always()
+        env:
+          SCORE: ${{ steps.greenit.outputs.ecoindex }}
+        run: echo "🌱 EcoIndex de la page la plus basse, **${SCORE:-non mesuré}** sur 100" >> "$GITHUB_STEP_SUMMARY"
+      - name: Journaux de l'application
+        if: failure()
+        run: docker compose -f src/docker-compose.yml logs --tail 50
