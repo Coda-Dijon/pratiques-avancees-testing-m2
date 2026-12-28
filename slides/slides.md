@@ -80,5 +80,9 @@ src: ./slides/09.le-test-genere-par-ia-ne-se-croit-pas-sur-parole/slides.md
 ---
 
 ---
+src: ./slides/que-la-force-soit-avec-vous/slides.md
+---
+
+---
 src: ./slides/conclusion/slides.md
 ---
