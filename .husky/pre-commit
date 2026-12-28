@@ -1,0 +1,6 @@
+# Aucun secret ne part dans un commit. La CI refait le contrôle sur tout l'historique.
+if command -v gitleaks > /dev/null; then
+  gitleaks git --staged --redact --no-banner
+else
+  echo "gitleaks n'est pas installé : contrôle des secrets laissé à la CI (voir docs/ci.md)"
+fi
