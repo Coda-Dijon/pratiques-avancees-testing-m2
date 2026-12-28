@@ -1,15 +1,11 @@
-using Bouchonnois.Domain.Exceptions;
-using Bouchonnois.Service;
-using Bouchonnois.Tests.Doubles;
-
-namespace Bouchonnois.Tests.Service;
+namespace Bouchonnois.Tests.Acceptance;
 
 public class ScenarioTests
 {
     [Fact]
     public async Task DéroulerUnePartie()
     {
-        var time = new DateTime(2024, 4, 25, 9, 0, 0);
+        var time = new DateTime(2024, 4, 25, 9, 0, 0, DateTimeKind.Utc);
         var repository = new PartieDeChasseRepositoryForTests();
         var service = new PartieDeChasseService(repository, () => time);
         var chasseurs = new List<(string, int)>
