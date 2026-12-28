@@ -343,6 +343,12 @@ legend {
   gap: 0.75rem;
 }
 
+.rejoindre {
+  display: grid;
+  gap: 1rem;
+  justify-items: start;
+}
+
 .titre-journal {
   display: flex;
   align-items: baseline;

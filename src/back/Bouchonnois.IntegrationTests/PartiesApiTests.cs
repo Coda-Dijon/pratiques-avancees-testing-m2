@@ -82,6 +82,30 @@ public class PartiesApiTests
     }
 
     [Fact]
+    public async Task UnChasseurRejointLaPartieUneSeuleFois()
+    {
+        var id = await Démarrer();
+        var raymond = new ChasseurArmé("Raymond", 6);
+
+        var arrivée = await _client.PostAsJsonAsync($"/parties/{id}/chasseurs", raymond);
+        var retour = await _client.PostAsJsonAsync($"/parties/{id}/chasseurs", raymond);
+
+        Check.That(arrivée.StatusCode).IsEqualTo(HttpStatusCode.NoContent);
+        await Vérifier(retour, HttpStatusCode.Conflict, "Raymond est déjà dans la partie");
+        Check.That((await _client.GetFromJsonAsync<DétailDePartie>($"/parties/{id}"))!.Chasseurs)
+            .ContainsExactly(
+                new ÉtatDuChasseur("Dédé", 20, 0),
+                new ÉtatDuChasseur("Robert", 12, 0),
+                new ÉtatDuChasseur("Raymond", 6, 0));
+    }
+
+    [Fact]
+    public async Task TerminerUnePartieInconnueEstIntrouvable()
+        => await Vérifier(
+            await Poster(Guid.NewGuid(), "fin"),
+            HttpStatusCode.NotFound, "Cette partie de chasse n'existe pas");
+
+    [Fact]
     public async Task UnePartieInconnueEstIntrouvable()
         => await Vérifier(
             await _client.GetAsync($"/parties/{Guid.NewGuid()}"),

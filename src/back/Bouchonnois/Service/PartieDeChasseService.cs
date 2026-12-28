@@ -64,6 +64,41 @@ namespace Bouchonnois.Service
             return partieDeChasse.Id;
         }
 
+        public async Task RejoindreLaPartie(Guid id, string nom, int nbBalles)
+        {
+            var partieDeChasse = await _repository.GetById(id);
+
+            if (partieDeChasse == null)
+            {
+                throw new LaPartieDeChasseNexistePas();
+            }
+
+            if (partieDeChasse.Status == PartieStatus.Apéro)
+            {
+                throw new OnRejointPasUnePartiePendantLapéro();
+            }
+
+            if (partieDeChasse.Status == PartieStatus.Terminée)
+            {
+                throw new QuandCestFiniCestFini();
+            }
+
+            if (nbBalles <= 0)
+            {
+                throw new ImpossibleDeRejoindreUnePartieSansBalle();
+            }
+
+            if (partieDeChasse.Chasseurs.Exists(c => c.Nom == nom))
+            {
+                throw new CeChasseurEstDéjàDansLaPartie(nom);
+            }
+
+            partieDeChasse.Chasseurs.Add(new Chasseur(nom) { BallesRestantes = nbBalles });
+            partieDeChasse.Events.Add(new Event(_timeProvider(), $"{nom} rejoint la partie avec {nbBalles} balles"));
+
+            await _repository.Save(partieDeChasse);
+        }
+
         public async Task TirerSurUneGalinette(Guid id, string chasseur)
         {
             var partieDeChasse = await _repository.GetById(id);

@@ -3,6 +3,7 @@ import { Link, useParams } from 'react-router'
 import * as api from '../api'
 import { Badge } from '../Badge'
 import { Heure, Jour, parJour } from '../Moment'
+import { RejoindreLaPartie } from '../RejoindreLaPartie'
 import { bagarre, coupDeFeu } from '../sons'
 import { compter, useTitre } from '../texte'
 import { useJournal } from '../useJournal'
@@ -29,13 +30,16 @@ export function PartiePage() {
   const executer = async (action: () => Promise<unknown>) => {
     setOccupe(true)
     setRefus(undefined)
+    let accepte = true
     try {
       await action()
     } catch (e) {
+      accepte = false
       setRefus(api.messageDe(e))
     }
     await actualiser().catch((e) => setRefus(api.messageDe(e)))
     setOccupe(false)
+    return accepte
   }
 
   const faireFeu = (chasseur: api.Chasseur, tir: typeof api.tirer) => {
@@ -114,6 +118,9 @@ export function PartiePage() {
               </li>
             ))}
           </ul>
+          {partie.status !== 'Terminée' && (
+            <RejoindreLaPartie rejoindre={(chasseur) => executer(() => api.rejoindre(id, chasseur))} />
+          )}
         </section>
 
         <section>

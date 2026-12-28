@@ -39,6 +39,12 @@ public static class PartiesEndpoints
 
         parties.MapGet("/{id:guid}/status", (Guid id, PartieDeChasseService service) => service.ConsulterStatus(id));
 
+        parties.MapPost("/{id:guid}/chasseurs", async (Guid id, ChasseurArmé chasseur, PartieDeChasseService service) =>
+        {
+            await service.RejoindreLaPartie(id, chasseur.Nom, chasseur.NbBalles);
+            return TypedResults.NoContent();
+        });
+
         parties.MapPost("/{id:guid}/tirer", async (Guid id, TirDuChasseur tir, PartieDeChasseService service) =>
         {
             await service.Tirer(id, tir.Chasseur);

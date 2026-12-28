@@ -29,6 +29,7 @@ public class RefusMétierHandler(IProblemDetailsService problemDetails) : IExcep
             ImpossibleDeDémarrerUnePartieSansGalinettes => (Status400BadRequest, "Impossible de démarrer une partie sans galinettes"),
             ImpossibleDeDémarrerUnePartieSansChasseur => (Status400BadRequest, "Impossible de démarrer une partie sans chasseur"),
             ImpossibleDeDémarrerUnePartieAvecUnChasseurSansBalle => (Status400BadRequest, "Impossible de démarrer une partie avec un chasseur sans balle"),
+            ImpossibleDeRejoindreUnePartieSansBalle => (Status400BadRequest, "Impossible de rejoindre une partie sans balle"),
             ChasseurInconnu => (Status400BadRequest, exception.Message),
             TasPlusDeBallesMonVieuxChasseALaMain => (Status409Conflict, "T'as plus de balles mon vieux, chasse à la main"),
             TasTropPicoléMonVieuxTasRienTouché => (Status409Conflict, "T'as trop picolé mon vieux, t'as rien touché"),
@@ -37,6 +38,8 @@ public class RefusMétierHandler(IProblemDetailsService problemDetails) : IExcep
             OnEstDéjàEnTrainDePrendreLapéro => (Status409Conflict, "On est déjà en train de prendre l'apéro"),
             OnPrendPasLapéroQuandLaPartieEstTerminée => (Status409Conflict, "On prend pas l'apéro quand la partie est terminée"),
             LaChasseEstDéjàEnCours => (Status409Conflict, "La chasse est déjà en cours"),
+            CeChasseurEstDéjàDansLaPartie => (Status409Conflict, exception.Message),
+            OnRejointPasUnePartiePendantLapéro => (Status409Conflict, "On rejoint pas une partie pendant l'apéro"),
             QuandCestFiniCestFini => (Status409Conflict, "Quand c'est fini, c'est fini"),
             _ => null
         };

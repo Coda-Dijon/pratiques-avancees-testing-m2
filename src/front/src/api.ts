@@ -63,6 +63,9 @@ export const consulter = async (id: string): Promise<Partie> => (await appeler(`
 export const lireLeJournal = async (id: string): Promise<Evenement[]> =>
   (await appeler(`/parties/${id}/journal`)).json()
 
+export const rejoindre = (id: string, chasseur: { nom: string; nbBalles: number }) =>
+  poster(`/parties/${id}/chasseurs`, chasseur)
+
 export const tirer = (id: string, chasseur: string) => poster(`/parties/${id}/tirer`, { chasseur })
 
 export const tirerSurUneGalinette = (id: string, chasseur: string) =>
