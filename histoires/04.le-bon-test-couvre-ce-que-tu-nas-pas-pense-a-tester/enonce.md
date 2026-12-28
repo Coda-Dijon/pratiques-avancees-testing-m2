@@ -1,7 +1,7 @@
 # Histoire 4 : Le bon test couvre ce que tu n'as pas pensé à tester
 > "Don't write tests. Generate them." — John Hughes (créateur de QuickCheck)
 
-> Point de départ : ton code de l'histoire précédente, ou la branche `solutions/03.le-bon-test-ne-secrit-pas-a-la-main`.
+> Point de départ : ton code de l'histoire précédente, ou le tag `histoire-3-fin`.
 
 ## Un exemple, c'est un point. La règle, c'est une droite.
 Reprends `DemarrerUnePartieDeChasse.AvecPlusieursChasseurs` : `Dédé (20 balles), Bernard (8 balles), Robert (12 balles)`, sur un terrain de 3 galinettes. Ou `TirerSurUneGalinette.AvecUnChasseurAyantDesBallesEtAssezDeGalinettesSurLeTerrain` : `Bernard`, `8 balles`, tire, il lui en reste `7`.
@@ -90,4 +90,4 @@ Tes générateurs ne produisent que des données bien élevées. Les utilisateur
 - Le `TimeProvider` figé (Histoire 1) devient-il plus ou moins important quand les entrées elles-mêmes deviennent aléatoires ?
 
 ## Solution
-Une fois l'histoire terminée : le code et le guide étape par étape sont dans la branche `solutions/04.le-bon-test-couvre-ce-que-tu-nas-pas-pense-a-tester`, fichier `histoires/04.le-bon-test-couvre-ce-que-tu-nas-pas-pense-a-tester/solution.md`.
+Une fois l'histoire terminée : le code et le guide étape par étape (`solution.md`, à côté de cet énoncé) sont au tag `histoire-4-fin`.

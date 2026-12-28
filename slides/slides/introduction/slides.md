@@ -89,7 +89,7 @@ layout: section
 - On part toujours d'un **symptôme** dans le code, jamais d'un outil
 - On cherche **avant** d'avoir l'explication
 - On travaille à deux ou trois, un seul clavier, on tourne
-- Chaque histoire a son énoncé dans `histoires/`, et son corrigé dans une branche `solutions/`
+- Chaque histoire a son énoncé dans `histoires/`, et son corrigé dans la branche `solution`
 - Un test qu'on n'a jamais vu échouer ne compte pas
 
 ---

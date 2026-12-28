@@ -1,7 +1,7 @@
 # Histoire 5 : Le bon test protège l'architecture
 > "Architecture represents the significant design decisions that shape a system... the important stuff. Whatever that is." — Ralph Johnson
 
-> Point de départ : ton code de l'histoire précédente, ou la branche `solutions/04.le-bon-test-couvre-ce-que-tu-nas-pas-pense-a-tester`.
+> Point de départ : ton code de l'histoire précédente, ou le tag `histoire-4-fin`.
 
 ## Un `using` qui n'a rien à faire là
 Ouvre `src/back/Bouchonnois/Domain/PartieDeChasse.cs`. Première ligne du fichier :
@@ -91,4 +91,4 @@ Lance-les. Que se passe-t-il pour celles qui portent sur des méthodes qui n'exi
 - Une règle dont l'ensemble de départ (le `Given`) est vide peut donner une fausse impression de sécurité - exactement le problème des mauvais exemples (Histoire 1) ou des générateurs trop étroits (Histoire 4). Qu'est-ce que le comportement d'`ArchUnitNET` sur les règles `Is` et `Set` (partie 4) t'apprend sur la façon dont la librairie elle-même essaie d'éviter ce piège ?
 
 ## Solution
-Une fois l'histoire terminée : le code et le guide étape par étape sont dans la branche `solutions/05.le-bon-test-protege-larchitecture`, fichier `histoires/05.le-bon-test-protege-larchitecture/solution.md`.
+Une fois l'histoire terminée : le code et le guide étape par étape (`solution.md`, à côté de cet énoncé) sont au tag `histoire-5-fin`.

@@ -165,6 +165,17 @@ flowchart TB
 ## Les histoires
 Chaque histoire part d'un symptôme, propose un concept, puis une mission.
 
+- **`main`** : le code de départ, les énoncés et les slides. C'est là que tu commences
+- **`solution`** : l'évolution du code, une histoire après l'autre, avec un tag à la fin de chacune
+
+| Pour | Commande |
+|---|---|
+| Commencer le module | `git switch -c mon-travail main` |
+| Prendre le module en route, à l'histoire 3 | `git switch -c histoire-3 histoire-2-fin` |
+| Regarder le corrigé de l'histoire 1 | `git switch --detach histoire-1-fin` |
+| Voir tout ce que change l'histoire 1 | `git diff main histoire-1-fin -- src` |
+| Suivre une histoire pas à pas | `git log --reverse --oneline histoire-2-fin..histoire-3-fin` |
+
 1. [Le bon test ne ment pas](histoires/01.le-bon-test-ne-ment-pas/enonce.md) : Mutation Testing, et le test qui n'attend pas
 2. [Le bon test, on le lit](histoires/02.le-bon-test-on-le-lit/enonce.md) : Test Data Builders et assertions métier
 3. [Le bon test, parfois, ne s'écrit pas à la main](histoires/03.le-bon-test-ne-secrit-pas-a-la-main/enonce.md) : Approval Testing, refactoring et nouvelle fonctionnalité

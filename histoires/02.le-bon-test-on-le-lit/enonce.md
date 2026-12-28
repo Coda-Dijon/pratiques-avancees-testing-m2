@@ -1,7 +1,7 @@
 # Histoire 2 : Le bon test, on le lit
 > "Any fool can write code that a computer can understand. Good programmers write code that humans can understand." — Martin Fowler
 
-> Point de départ : ton code de l'histoire précédente, ou la branche `solutions/01.le-bon-test-ne-ment-pas`.
+> Point de départ : ton code de l'histoire précédente, ou le tag `histoire-1-fin`.
 
 ## Un test qu'il faut déchiffrer
 Si tu as fait l'Histoire 1, tu as tué des mutants : `PartieDeChasseServiceTests.cs` vérifie maintenant `Events` partout, `Stryker` ne trouve plus grand-chose à se mettre sous la dent. Bravo.
@@ -135,4 +135,4 @@ Si tu es allé jusqu'au DSL `Given` / `When` / `Then`, prends aussi le temps de 
 Un DSL maison est un outil de plus à maintenir et à documenter - pas juste du sucre syntaxique gratuit. Il ne se justifie que si les tests qu'il simplifie sont nombreux et suffisamment similaires.
 
 ## Solution
-Une fois l'histoire terminée : le code et le guide étape par étape sont dans la branche `solutions/02.le-bon-test-on-le-lit`, fichier `histoires/02.le-bon-test-on-le-lit/solution.md`.
+Une fois l'histoire terminée : le code et le guide étape par étape (`solution.md`, à côté de cet énoncé) sont au tag `histoire-2-fin`.

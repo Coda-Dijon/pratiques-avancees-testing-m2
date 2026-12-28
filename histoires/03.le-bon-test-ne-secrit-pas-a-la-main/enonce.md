@@ -1,7 +1,7 @@
 # Histoire 3 : Le bon test, parfois, ne s'écrit pas à la main
 > "A picture's worth 1000 tests." — Approval Tests
 
-> Point de départ : ton code de l'histoire précédente, ou la branche `solutions/02.le-bon-test-on-le-lit`.
+> Point de départ : ton code de l'histoire précédente, ou le tag `histoire-2-fin`.
 
 ## Un test qu'on n'ose plus mettre à jour
 Si tu as fait les Histoires 1 et 2, `PartieDeChasseServiceTests.cs` ne ment plus et se lit en 5 secondes - `Test Data Builders`, `Object Mothers`, assertions métier (`ContientLeChasseurAvec`, `AÉmisLÉvénement`, ...) sont en place. 
@@ -143,4 +143,4 @@ Développe-la en `T.D.D.` dans le métier, puis expose-la dans l'API (`POST /par
 - On vient d'utiliser cette technique sur du code qu'on comprend déjà (Histoires 1 et 2 sont passées par là). Imagine maintenant qu'on découvre `PartieDeChasseService` pour la première fois, sans aucun test : à quoi servirait un `Golden Master` *avant* de toucher au code, plutôt qu'*après* comme on vient de le faire ?
 
 ## Solution
-Une fois l'histoire terminée : le code et le guide étape par étape sont dans la branche `solutions/03.le-bon-test-ne-secrit-pas-a-la-main`, fichier `histoires/03.le-bon-test-ne-secrit-pas-a-la-main/solution.md`.
+Une fois l'histoire terminée : le code et le guide étape par étape (`solution.md`, à côté de cet énoncé) sont au tag `histoire-3-fin`.

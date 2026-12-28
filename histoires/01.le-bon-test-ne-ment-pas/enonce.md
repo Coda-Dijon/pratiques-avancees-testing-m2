@@ -195,4 +195,4 @@ Pour créer de bons tests, il est important de toujours se concentrer sur l'écr
 Une bonne assertion ne se contente pas de vérifier qu'une exception attendue est levée : elle vérifie que le comportement métier attendu s'est bien produit (message, effets de bord, état sauvegardé, ...).
 
 ## Solution
-Une fois l'histoire terminée : le code et le guide étape par étape sont dans la branche `solutions/01.le-bon-test-ne-ment-pas`, fichier `histoires/01.le-bon-test-ne-ment-pas/solution.md`.
+Une fois l'histoire terminée : le code et le guide étape par étape (`solution.md`, à côté de cet énoncé) sont au tag `histoire-1-fin`.

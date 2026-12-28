@@ -2,7 +2,7 @@ name: CI
 
 on:
   push:
-    branches: [ main ]
+    branches: [ main, solution ]
   pull_request:
   workflow_dispatch:
 
@@ -96,8 +96,9 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     env:
-      # Absent sur un fork : les tests tournent, l'analyse Sonar est sautée
-      SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+      # Vide sur un fork et sur `solution` : les tests tournent, l'analyse Sonar est sautée.
+      # Les badges décrivent ainsi toujours le code de départ
+      SONAR_TOKEN: ${{ github.ref_name != 'solution' && secrets.SONAR_TOKEN || '' }}
     steps:
       - uses: actions/checkout@v7
         with:
