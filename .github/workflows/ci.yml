@@ -122,7 +122,7 @@ jobs:
             /d:sonar.token="$SONAR_TOKEN" \
             /d:sonar.projectBaseDir="$GITHUB_WORKSPACE" \
             /d:sonar.exclusions="slides/**,histoires/**,example-mapping/**,**/dist/**,**/coverage/**" \
-            /d:sonar.coverage.exclusions="*.js,**/*.test.ts,src/front/vite.config.ts" \
+            /d:sonar.coverage.exclusions="*.js,**/*.test.ts,src/e2e/**,src/front/vite.config.ts" \
             /d:sonar.cs.opencover.reportsPaths="**/coverage.opencover.xml" \
             /d:sonar.cs.vstest.reportsPaths="**/*.trx" \
             /d:sonar.javascript.lcov.reportPaths="src/front/coverage/lcov.info"
