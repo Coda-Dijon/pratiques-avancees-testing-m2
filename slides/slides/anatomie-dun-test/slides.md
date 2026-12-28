@@ -62,16 +62,16 @@ image: /good-ut.webp
 layout: atelier
 ---
 
-# Ship It : le jeu de la pyramide des tests
+# Ship It du Bouchonnois
 
 <div class="grid grid-cols-2 gap-8 items-center text-base">
 
 <div>
 
-Des bugs traversent votre pipeline. Plus un bug est trouvé **tard**, plus il coûte **cher**.
+Un fusil, c'est un test. Un oiseau, c'est un bug : plus on l'arrête **tard**, plus il coûte **cher**.
 
-1. Répartissez vos **10 tests** : unitaires, intégration, E2E
-2. Cliquez sur **Ship It !** et observez les bugs
+1. Répartissez vos **10 fusils** : unitaires, intégration, E2E
+2. Cliquez sur **Ship It !** et observez les oiseaux
 3. Ajustez votre stratégie pour **réduire le coût**
 
 Quelle répartition coûte le moins cher ? **Pourquoi ?**
@@ -80,11 +80,11 @@ Quelle répartition coûte le moins cher ? **Pourquoi ?**
 
 <div>
 
-<a href="https://claude.ai/artifact/JPK7T9Sq5GyQJE4HDre5Ss" target="_blank"><img src="/anatomie-dun-test/ship-it.webp" alt="Ship It, le jeu de la pyramide des tests (ouvrir le jeu)" class="rounded-lg" /></a>
+<a href="https://claude.ai/artifact/1sSoDwcU1RB6kKeAUKmsiq" target="_blank"><img src="/anatomie-dun-test/ship-it.webp" alt="Ship It du Bouchonnois, le jeu de la pyramide des tests (ouvrir le jeu)" class="rounded-lg" /></a>
 
-<a href="https://claude.ai/artifact/JPK7T9Sq5GyQJE4HDre5Ss" target="_blank" class="link-preview link-preview-sm mt-4">
-  <div class="link-preview-title">Jouer à Ship It</div>
-  <div class="link-preview-url">claude.ai/artifact/JPK7T9Sq5GyQJE4HDre5Ss</div>
+<a href="https://claude.ai/artifact/1sSoDwcU1RB6kKeAUKmsiq" target="_blank" class="link-preview link-preview-sm mt-4">
+  <div class="link-preview-title">Jouer à Ship It du Bouchonnois</div>
+  <div class="link-preview-url">claude.ai/artifact/1sSoDwcU1RB6kKeAUKmsiq</div>
 </a>
 
 </div>
