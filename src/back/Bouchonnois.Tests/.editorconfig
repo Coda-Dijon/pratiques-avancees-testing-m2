@@ -1,0 +1,3 @@
+[*.cs]
+# Les méthodes gardent le vocabulaire du métier : Tirer, pas TirerAsync
+dotnet_diagnostic.VSTHRD200.severity = none
