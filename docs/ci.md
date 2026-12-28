@@ -38,6 +38,8 @@ flowchart LR
 | CodeScene | pull request, par son application GitHub | à régler dans CodeScene |
 | Mutation Testing (`Stryker`) | le lundi, ou à la demande | non |
 
+Le rapport EcoIndex s'exporte à chaque exécution : ouvre la CI dans l'onglet **Actions**, les scores et le lien de téléchargement sont dans le résumé. Il est gardé 30 jours et se lit en ouvrant `results.html`.
+
 Sans les secrets (sur un fork, par exemple), Sonar et le dashboard Stryker sont sautés. Le reste tourne normalement.
 
 ## Sur ton poste
