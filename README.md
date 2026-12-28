@@ -181,6 +181,8 @@ Chaque histoire part d'un symptôme, propose un concept, puis une mission.
 3. [Le bon test, parfois, ne s'écrit pas à la main](histoires/03.le-bon-test-ne-secrit-pas-a-la-main/enonce.md) : Approval Testing, refactoring et nouvelle fonctionnalité
 4. [Le bon test couvre ce que tu n'as pas pensé à tester](histoires/04.le-bon-test-couvre-ce-que-tu-nas-pas-pense-a-tester/enonce.md) : Property-Based Testing, jusqu'à Postgres
 5. [Le bon test protège l'architecture](histoires/05.le-bon-test-protege-larchitecture/enonce.md) : fitness functions
+6. [Le bon test va jusqu'au bout](histoires/06.le-bon-test-va-jusquau-bout/enonce.md) : tests de bout en bout, avec Playwright
+7. [Le bon test tient parole](histoires/07.le-bon-test-tient-parole/enonce.md) : contrats entre services, avec Pact
 
 ## Les slides
 Un deck, une section par histoire, dans [`slides/`](slides/README.md) : `cd slides && npm install && npm run slides`
@@ -198,6 +200,7 @@ En ligne : https://coda-dijon.github.io/pratiques-avancees-testing-m2/
 | `src/back/Bouchonnois.Tests` | les tests unitaires du métier |
 | `src/back/Alerte.Tests` | les tests unitaires du service d'alerte |
 | `src/back/Bouchonnois.IntegrationTests` | les tests de l'API et de la persistance, avec un vrai Postgres ([Testcontainers](https://dotnet.testcontainers.org/)) |
+| `src/e2e` | `Playwright` et les `Page Objects` du front : le premier test de bout en bout s'écrit à l'histoire 6 |
 
 ## Développer le front
 Avec l'API démarrée :
