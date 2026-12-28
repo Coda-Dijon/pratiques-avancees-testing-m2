@@ -1,14 +1,18 @@
 <script setup lang="ts">
 defineProps<{
   enonce?: string
+  lien?: string // dossier/enonce.md#partie, depuis histoires/
 }>()
+
+const histoires = 'https://github.com/Coda-Dijon/pratiques-avancees-testing-m2/blob/main/histoires/'
 </script>
 
 <template>
   <div class="slidev-layout atelier w-full h-full relative">
     <header>
       <span class="accent-badge">À toi de jouer</span>
-      <span v-if="enonce" class="enonce">{{ enonce }}</span>
+      <a v-if="lien" :href="histoires + lien" target="_blank" class="enonce">{{ enonce }} ↗</a>
+      <span v-else-if="enonce" class="enonce">{{ enonce }}</span>
     </header>
     <slot />
   </div>

@@ -29,6 +29,7 @@ codeSlide: true
 ---
 layout: atelier
 enonce: histoires/05, partie 1
+lien: 05.le-bon-test-protege-larchitecture/enonce.md#ta-mission-partie-1
 ---
 
 # Un `using` qui n'a rien à faire là
@@ -158,6 +159,7 @@ public void LesContrôleursNeParlentPasAuxRepositories()
 ---
 layout: atelier
 enonce: histoires/05, partie 2
+lien: 05.le-bon-test-protege-larchitecture/enonce.md#ta-mission-partie-2--écrire-la-première-règle-darchitecture
 ---
 
 # Ta première règle
@@ -203,6 +205,7 @@ Bouchonnois.Domain.PartieDeChasse does depend on "Bouchonnois.Service.PartieDeCh
 ---
 layout: atelier
 enonce: histoires/05, partie 3
+lien: 05.le-bon-test-protege-larchitecture/enonce.md#ta-mission-partie-3--les-ports-et-leurs-adapters
 ---
 
 # Les ports et leurs adapters
@@ -244,6 +247,7 @@ public void LApiNAccèdePasAuxDonnéesElleMême()
 ---
 layout: atelier
 enonce: histoires/05, partie 4
+lien: 05.le-bon-test-protege-larchitecture/enonce.md#ta-mission-partie-4--des-règles-déquipe
 ---
 
 # Des règles d'équipe
