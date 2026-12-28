@@ -80,7 +80,7 @@ layout: section
 8. <Link to="histoire-8">Le bon test n'oublie personne</Link> : accessibilité
 9. <Link to="histoire-9">Le test généré par IA ne se croit pas sur parole</Link> : juger et améliorer
 
-Puis : spécification formelle et CI
+Puis : <Link to="force">Que la force soit avec vous</Link> : CI et stratégie de test
 
 <div class="accent-badge mt-6">Un rendu individuel après le module</div>
 

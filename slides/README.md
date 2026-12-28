@@ -20,7 +20,7 @@ hide: true
 ---
 ```
 
-Pour aller directement à une section pendant la présentation, l'adresse suffit : `/introduction`, `/exploration`, `/anatomie`, `/histoire-1` à `/histoire-9`, `/conclusion`, `/checklist`. Elle vient du `routeAlias` de la première slide de chaque dossier.
+Pour aller directement à une section pendant la présentation, l'adresse suffit : `/introduction`, `/exploration`, `/anatomie`, `/histoire-1` à `/histoire-9`, `/force`, `/conclusion`, `/checklist`. Elle vient du `routeAlias` de la première slide de chaque dossier.
 
 Si une histoire est masquée, son lien dans le sommaire de l'introduction renvoie à la couverture : pense à retirer la ligne.
 
