@@ -76,5 +76,9 @@ src: ./slides/08.le-bon-test-noublie-personne/slides.md
 ---
 
 ---
+src: ./slides/09.le-test-genere-par-ia-ne-se-croit-pas-sur-parole/slides.md
+---
+
+---
 src: ./slides/conclusion/slides.md
 ---

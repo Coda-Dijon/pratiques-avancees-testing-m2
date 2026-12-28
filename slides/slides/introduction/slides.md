@@ -78,8 +78,9 @@ layout: section
 6. <Link to="histoire-6">Le bon test va jusqu'au bout</Link> : tests de bout en bout
 7. <Link to="histoire-7">Le bon test tient parole</Link> : contrats entre services
 8. <Link to="histoire-8">Le bon test n'oublie personne</Link> : accessibilité
+9. <Link to="histoire-9">Le test généré par IA ne se croit pas sur parole</Link> : juger et améliorer
 
-Puis : tests générés par IA, spécification formelle et CI
+Puis : spécification formelle et CI
 
 <div class="accent-badge mt-6">Un rendu individuel après le module</div>
 

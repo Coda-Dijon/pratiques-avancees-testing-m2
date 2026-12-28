@@ -1,5 +1,5 @@
 # Ta checklist pour lundi
-Seize vérifications à faire dans **ta** base de tests. Chacune commence petit : une classe, un test, un écran.
+Dix-sept vérifications à faire dans **ta** base de tests. Chacune commence petit : une classe, un test, un écran.
 
 N'en choisis que **deux** cette semaine, et montre ce que tu as trouvé à ton équipe.
 
@@ -28,6 +28,8 @@ dotnet add package Microsoft.VisualStudio.Threading.Analyzers
 ```xml
 <WarningsAsErrors>$(WarningsAsErrors);CS4014;VSTHRD110</WarningsAsErrors>
 ```
+
+- [ ] **Relire un test généré par IA sans regarder le code.** La règle qu'il décrit est-elle celle du métier ? Un test vert peut décrire un bug. [Histoire 9](../histoires/09.le-test-genere-par-ia-ne-se-croit-pas-sur-parole/enonce.md)
 
 ## 2. Les lit-on ? Que ratent-ils ?
 - [ ] **Faire lire un test à un collègue.** Après 5 secondes, que dit-il que ce test vérifie ? [Histoire 2](../histoires/02.le-bon-test-on-le-lit/enonce.md)
