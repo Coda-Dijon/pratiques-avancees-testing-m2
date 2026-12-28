@@ -1,0 +1,9 @@
+{
+  "profiles": {
+    "Bouchonnois.Api": {
+      "commandName": "Project",
+      "applicationUrl": "http://localhost:8080",
+      "environmentVariables": { "ASPNETCORE_ENVIRONMENT": "Development" }
+    }
+  }
+}
