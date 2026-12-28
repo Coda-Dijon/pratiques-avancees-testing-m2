@@ -29,6 +29,7 @@ public class RefusMétierHandler(IProblemDetailsService problemDetails) : IExcep
             ImpossibleDeDémarrerUnePartieSansGalinettes => (Status400BadRequest, "Impossible de démarrer une partie sans galinettes"),
             ImpossibleDeDémarrerUnePartieSansChasseur => (Status400BadRequest, "Impossible de démarrer une partie sans chasseur"),
             ImpossibleDeDémarrerUnePartieAvecUnChasseurSansBalle => (Status400BadRequest, "Impossible de démarrer une partie avec un chasseur sans balle"),
+            ImpossibleDeDémarrerUnePartieAvecDesHomonymes => (Status400BadRequest, "Impossible de démarrer une partie avec deux chasseurs du même nom"),
             ImpossibleDeRejoindreUnePartieSansBalle => (Status400BadRequest, "Impossible de rejoindre une partie sans balle"),
             ChasseurInconnu => (Status400BadRequest, exception.Message),
             TasPlusDeBallesMonVieuxChasseALaMain => (Status409Conflict, "T'as plus de balles mon vieux, chasse à la main"),

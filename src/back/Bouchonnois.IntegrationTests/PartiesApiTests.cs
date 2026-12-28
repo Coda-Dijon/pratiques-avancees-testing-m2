@@ -126,6 +126,22 @@ public class PartiesApiTests
         Check.That((await réponse.Content.ReadFromJsonAsync<ProblemDetails>())!.Status).IsEqualTo(400);
     }
 
+    [Fact]
+    public async Task UnNomAvecUnCaractèreNulEstRefusé()
+    {
+        var réponse = await _client.PostAsJsonAsync("/parties",
+            new DémarrerUnePartie(new TerrainDeChasse("Pitibon", 3), [new ChasseurArmé("Dé\0dé", 20)]));
+
+        Check.That(réponse.StatusCode).IsEqualTo(HttpStatusCode.BadRequest);
+    }
+
+    [Fact]
+    public async Task DesHomonymesSontRefusés()
+        => await Vérifier(
+            await _client.PostAsJsonAsync("/parties", new DémarrerUnePartie(
+                new TerrainDeChasse("Pitibon", 3), [new ChasseurArmé("Dédé", 20), new ChasseurArmé("Dédé", 8)])),
+            HttpStatusCode.BadRequest, "Impossible de démarrer une partie avec deux chasseurs du même nom");
+
     private async Task<Guid> Démarrer()
     {
         var réponse = await _client.PostAsJsonAsync("/parties", new DémarrerUnePartie(

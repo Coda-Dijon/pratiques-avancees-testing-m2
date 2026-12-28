@@ -34,7 +34,7 @@ namespace Bouchonnois.Service
 
             foreach (var chasseur in chasseurs)
             {
-                if (chasseur.nbBalles == 0)
+                if (chasseur.nbBalles <= 0)
                 {
                     throw new ImpossibleDeDémarrerUnePartieAvecUnChasseurSansBalle();
                 }
@@ -48,6 +48,11 @@ namespace Bouchonnois.Service
             if (partieDeChasse.Chasseurs.Count == 0)
             {
                 throw new ImpossibleDeDémarrerUnePartieSansChasseur();
+            }
+
+            if (partieDeChasse.Chasseurs.DistinctBy(c => c.Nom).Count() != partieDeChasse.Chasseurs.Count)
+            {
+                throw new ImpossibleDeDémarrerUnePartieAvecDesHomonymes();
             }
 
             var chasseursToString = string.Join(

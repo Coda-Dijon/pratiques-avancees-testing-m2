@@ -1,3 +1,7 @@
+using FsCheck.Fluent;
+using FsCheck.Xunit;
+using static Bouchonnois.Tests.Unit.Service.Générateurs;
+
 namespace Bouchonnois.Tests.Unit.Service;
 
 public class DemarrerUnePartieDeChasse : PartieDeChasseServiceTest
@@ -15,45 +19,53 @@ public class DemarrerUnePartieDeChasse : PartieDeChasseServiceTest
             .DontScrubDateTimes();
     }
 
-    [Fact]
-    public void EchoueSansChasseurs()
-    {
-        var chasseurs = new List<(string, int)>();
-        var terrainDeChasse = ("Pitibon sur Sauldre", 3);
-
-        Func<Task> demarrerPartieSansChasseurs = () => PartieDeChasseService.Demarrer(terrainDeChasse, chasseurs);
-
-        Check.ThatCode(demarrerPartieSansChasseurs).Throws<ImpossibleDeDémarrerUnePartieSansChasseur>();
-        Check.That(Repository.SavedPartieDeChasse()).IsNull();
-    }
-
-    [Fact]
-    public void EchoueAvecUnTerrainSansGalinettes()
-    {
-        var chasseurs = new List<(string, int)>();
-        var terrainDeChasse = ("Pitibon sur Sauldre", 0);
-
-        Func<Task> demarrerPartieSansChasseurs = () => PartieDeChasseService.Demarrer(terrainDeChasse, chasseurs);
-
-        Check.ThatCode(demarrerPartieSansChasseurs).Throws<ImpossibleDeDémarrerUnePartieSansGalinettes>();
-        Check.That(Repository.SavedPartieDeChasse()).IsNull();
-    }
-
-    [Fact]
-    public void EchoueSiChasseurSansBalle()
-    {
-        var chasseurs = new List<(string, int)>
+    [Property]
+    public FsCheck.Property Sur1TerrainAvecGalinettesEtDesChasseursArmésLaPartieDémarre()
+        => Prop.ForAll(TerrainRicheEnGalinettes, GroupeDeChasseursArmés, async (terrain, chasseurs) =>
         {
-            ("Dédé", 20),
-            ("Bernard", 0)
-        };
-        var terrainDeChasse = ("Pitibon sur Sauldre", 3);
+            var id = await PartieDeChasseService.Demarrer(terrain, chasseurs);
 
-        Func<Task> demarrerPartieAvecChasseurSansBalle =
-            () => PartieDeChasseService.Demarrer(terrainDeChasse, chasseurs);
+            return Repository.SavedPartieDeChasse()!.Id == id;
+        });
 
-        Check.ThatCode(demarrerPartieAvecChasseurSansBalle)
-            .Throws<ImpossibleDeDémarrerUnePartieAvecUnChasseurSansBalle>();
-        Check.That(Repository.SavedPartieDeChasse()).IsNull();
-    }
+    [Property]
+    public FsCheck.Property ChaqueChasseurPeutTirerToutesSesBalles()
+        => Prop.ForAll(TerrainRicheEnGalinettes, PetitGroupeDeChasseursArmés, async (terrain, chasseurs) =>
+        {
+            var id = await PartieDeChasseService.Demarrer(terrain, chasseurs);
+
+            foreach (var (nom, nbBalles) in chasseurs)
+            {
+                for (var tir = 0; tir < nbBalles; tir++)
+                {
+                    await PartieDeChasseService.Tirer(id, nom);
+                }
+            }
+
+            return Repository.SavedPartieDeChasse()!.Chasseurs.All(c => c.BallesRestantes == 0);
+        });
+
+    [Property]
+    public FsCheck.Property SansChasseurLaPartieNeDémarrePas()
+        => Prop.ForAll(TerrainRicheEnGalinettes, terrain =>
+            EchoueAvec<ImpossibleDeDémarrerUnePartieSansChasseur>(
+                () => PartieDeChasseService.Demarrer(terrain, [])));
+
+    [Property]
+    public FsCheck.Property SurUnTerrainSansGalinettesLaPartieNeDémarrePas()
+        => Prop.ForAll(TerrainSansGalinettes, GroupeDeChasseursArmés, (terrain, chasseurs) =>
+            EchoueAvec<ImpossibleDeDémarrerUnePartieSansGalinettes>(
+                () => PartieDeChasseService.Demarrer(terrain, chasseurs)));
+
+    [Property]
+    public FsCheck.Property SiAuMoinsUnChasseurNaPasDeBalleLaPartieNeDémarrePas()
+        => Prop.ForAll(TerrainRicheEnGalinettes, GroupeAvecUnChasseurSansBalle, (terrain, chasseurs) =>
+            EchoueAvec<ImpossibleDeDémarrerUnePartieAvecUnChasseurSansBalle>(
+                () => PartieDeChasseService.Demarrer(terrain, chasseurs)));
+
+    [Property]
+    public FsCheck.Property AvecDesHomonymesLaPartieNeDémarrePas()
+        => Prop.ForAll(TerrainRicheEnGalinettes, GroupeAvecDesHomonymes, (terrain, chasseurs) =>
+            EchoueAvec<ImpossibleDeDémarrerUnePartieAvecDesHomonymes>(
+                () => PartieDeChasseService.Demarrer(terrain, chasseurs)));
 }

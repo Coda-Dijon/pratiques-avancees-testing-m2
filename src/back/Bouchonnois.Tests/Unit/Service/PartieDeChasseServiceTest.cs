@@ -21,4 +21,18 @@ public abstract class PartieDeChasseServiceTest
 
         return partieDeChasse;
     }
+
+    // Pour les propriétés sur les cas d'échec : `action` lève bien `TException` et rien n'est sauvegardé
+    protected async Task<bool> EchoueAvec<TException>(Func<Task> action) where TException : Exception
+    {
+        try
+        {
+            await action();
+            return false;
+        }
+        catch (TException)
+        {
+            return Repository.SavedPartieDeChasse() is null;
+        }
+    }
 }
