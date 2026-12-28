@@ -3,6 +3,8 @@
 [![CI](https://github.com/Coda-Dijon/pratiques-avancees-testing-m2/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Coda-Dijon/pratiques-avancees-testing-m2/actions/workflows/ci.yml)
 [![Slides](https://github.com/Coda-Dijon/pratiques-avancees-testing-m2/actions/workflows/slides.yml/badge.svg?branch=main)](https://github.com/Coda-Dijon/pratiques-avancees-testing-m2/actions/workflows/slides.yml)
 [![Quality Gate](https://sonarcloud.io/api/project_badges/measure?project=coda-school_pratiques-avancees-testing-m2&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=coda-school_pratiques-avancees-testing-m2)
+[![Reliability](https://sonarcloud.io/api/project_badges/measure?project=coda-school_pratiques-avancees-testing-m2&metric=reliability_rating)](https://sonarcloud.io/summary/new_code?id=coda-school_pratiques-avancees-testing-m2)
+[![Maintainability](https://sonarcloud.io/api/project_badges/measure?project=coda-school_pratiques-avancees-testing-m2&metric=sqale_rating)](https://sonarcloud.io/summary/new_code?id=coda-school_pratiques-avancees-testing-m2)
 [![Couverture](https://sonarcloud.io/api/project_badges/measure?project=coda-school_pratiques-avancees-testing-m2&metric=coverage)](https://sonarcloud.io/summary/new_code?id=coda-school_pratiques-avancees-testing-m2)
 [![Mutation Testing](https://img.shields.io/endpoint?style=flat&url=https%3A%2F%2Fbadge-api.stryker-mutator.io%2Fgithub.com%2FCoda-Dijon%2Fpratiques-avancees-testing-m2%2Fmain)](https://dashboard.stryker-mutator.io/reports/github.com/Coda-Dijon/pratiques-avancees-testing-m2/main)
 [![EcoIndex](https://img.shields.io/badge/EcoIndex-%E2%89%A5%2085-2f9e44)](https://github.com/Coda-Dijon/pratiques-avancees-testing-m2/actions/workflows/ci.yml)
