@@ -72,5 +72,9 @@ src: ./slides/07.le-bon-test-tient-parole/slides.md
 ---
 
 ---
+src: ./slides/08.le-bon-test-noublie-personne/slides.md
+---
+
+---
 src: ./slides/conclusion/slides.md
 ---

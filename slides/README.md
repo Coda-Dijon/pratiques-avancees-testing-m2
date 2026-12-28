@@ -20,7 +20,7 @@ hide: true
 ---
 ```
 
-Pour aller directement à une section pendant la présentation, l'adresse suffit : `/introduction`, `/exploration`, `/anatomie`, `/histoire-1` à `/histoire-7`, `/conclusion`. Elle vient du `routeAlias` de la première slide de chaque dossier.
+Pour aller directement à une section pendant la présentation, l'adresse suffit : `/introduction`, `/exploration`, `/anatomie`, `/histoire-1` à `/histoire-8`, `/conclusion`. Elle vient du `routeAlias` de la première slide de chaque dossier.
 
 Si une histoire est masquée, son lien dans le sommaire de l'introduction renvoie à la couverture : pense à retirer la ligne.
 
@@ -32,3 +32,4 @@ Trois slides sont masquées par défaut dans `slides/rituels/` : une reprise sur
 - Les slides à bande verte (`layout: correction`) suivent un atelier et montrent un court extrait du corrigé. Le code complet est dans la branche `solution`, au tag `histoire-N-fin`
 - Les notes sont dans la vue présentateur (`/presenter/`) : démos, relances, plans B, et une durée indicative par atelier
 - Les images sont dans `public/`, un dossier par histoire
+- La vidéo de l'histoire 8 se refait avec `scripts/filmer-parcours-clavier.mjs` (mode d'emploi en tête du fichier)

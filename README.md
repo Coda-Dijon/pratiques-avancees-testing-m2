@@ -183,6 +183,7 @@ Chaque histoire part d'un symptôme, propose un concept, puis une mission.
 5. [Le bon test protège l'architecture](histoires/05.le-bon-test-protege-larchitecture/enonce.md) : fitness functions
 6. [Le bon test va jusqu'au bout](histoires/06.le-bon-test-va-jusquau-bout/enonce.md) : tests de bout en bout, avec Playwright
 7. [Le bon test tient parole](histoires/07.le-bon-test-tient-parole/enonce.md) : contrats entre services, avec Pact
+8. [Le bon test n'oublie personne](histoires/08.le-bon-test-noublie-personne/enonce.md) : accessibilité, avec Playwright et axe
 
 ## Les slides
 Un deck, une section par histoire, dans [`slides/`](slides/README.md) : `cd slides && npm install && npm run slides`
