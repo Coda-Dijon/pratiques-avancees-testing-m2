@@ -7,9 +7,10 @@
 [![Maintainability](https://sonarcloud.io/api/project_badges/measure?project=coda-school_pratiques-avancees-testing-m2&metric=sqale_rating)](https://sonarcloud.io/summary/new_code?id=coda-school_pratiques-avancees-testing-m2)
 [![Couverture](https://sonarcloud.io/api/project_badges/measure?project=coda-school_pratiques-avancees-testing-m2&metric=coverage)](https://sonarcloud.io/summary/new_code?id=coda-school_pratiques-avancees-testing-m2)
 [![Mutation Testing](https://img.shields.io/endpoint?style=flat&url=https%3A%2F%2Fbadge-api.stryker-mutator.io%2Fgithub.com%2FCoda-Dijon%2Fpratiques-avancees-testing-m2%2Fmain)](https://dashboard.stryker-mutator.io/reports/github.com/Coda-Dijon/pratiques-avancees-testing-m2/main)
+[![CodeScene Average Code Health](https://codescene.io/projects/89829/status-badges/average-code-health)](https://codescene.io/projects/89829)
+[![CodeScene Hotspot Code Health](https://codescene.io/projects/89829/status-badges/hotspot-code-health)](https://codescene.io/projects/89829)
 [![EcoIndex](https://img.shields.io/badge/EcoIndex-%E2%89%A5%2085-2f9e44)](https://github.com/Coda-Dijon/pratiques-avancees-testing-m2/actions/workflows/ci.yml)
 [![Licence](https://img.shields.io/github/license/Coda-Dijon/pratiques-avancees-testing-m2)](LICENSE)
-<!-- À décommenter avec le numéro du projet, voir docs/ci.md : [![CodeScene](https://codescene.io/projects/NUMERO/status-badges/average-code-health)](https://codescene.io/projects/NUMERO) -->
 
 > "Le mauvais test, il assert un truc, il passe au vert. Le bon test, il assert un truc, il passe au vert… mais c'est un bon test."
 

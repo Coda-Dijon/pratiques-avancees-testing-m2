@@ -75,10 +75,13 @@ Le dépôt est dans `Coda-Dijon`, le projet Sonar dans `coda-school` : l'analyse
 
 ### 4. CodeScene
 Rien à ajouter dans les workflows : CodeScene analyse le dépôt lui-même.
-1. Sur [codescene.io](https://codescene.io), créer un projet à partir du dépôt.
-2. Dans la configuration du projet, exclure `slides/` et `example-mapping/`.
-3. Activer l'intégration aux pull requests, qui installe l'application GitHub.
-4. Relever le numéro du projet dans son adresse (`codescene.io/projects/<numéro>`), rendre ses badges publics, puis décommenter la ligne CodeScene en haut du `README.md`.
+1. Installer l'application [CodeScene Access](https://github.com/apps/codescene-access/installations/new) sur l'organisation, limitée à ce dépôt.
+2. Se connecter à [codescene.io](https://codescene.io/login) avec **Continue with GitHub App**. L'autre bouton charge tous les dépôts du compte, et la liste est limitée à 100.
+3. Créer le projet. Dans sa configuration, section **Exclude Content**, exclure `pratiques-avancees-testing-m2/slides/**` et `pratiques-avancees-testing-m2/example-mapping/**` : les chemins commencent par le nom du dépôt.
+4. Activer l'intégration aux pull requests.
+5. Dans la configuration du projet, onglet **Status Badges**, activer `Average Code Health` et `Hotspot Code Health`.
+
+Le projet : https://codescene.io/projects/89829
 
 ### 5. Ajouter un secret
 **Settings > Secrets and variables > Actions > New repository secret**, ou dans un terminal, qui demande la valeur sans l'afficher :
