@@ -3,29 +3,6 @@ routeAlias: introduction
 layout: section
 ---
 
-<div class="flex items-center gap-16">
-
-<div class="flex-1">
-
-# Qui suis-je ?
-
-<div class="accent-badge mb-6">Yoan Thirion</div>
-
-- Responsable de la pédagogie - [école Coda Dijon](https://coda.school/)
-- Software Crafter, Coach Agile, Juste un Dév
-- GitHub : [@ythirion](https://github.com/ythirion)
-- LinkedIn : [yoanthirion](https://www.linkedin.com/in/yoanthirion/)
-
-</div>
-
-<img src="/ythirion.webp" class="w-56 h-56 rounded-full object-cover flex-shrink-0" style="border: 4px solid var(--sv-yellow)" />
-
-</div>
-
----
-layout: section
----
-
 # Qui connait le Bouchonnois ?
 
 <img src="/inconnus.webp" class="w-3/5 mx-auto rounded-lg" />
