@@ -426,6 +426,12 @@ codeSlide: true
 
 <!--
 Comparer avec la pyramide du début : un seul test en plus, tout le reste est identique.
+
+Les temps, à gauche : médiane de trois essais sur un Mac, code déjà compilé et images déjà construites, avec ce qu'il faut démarrer.
+- Bout en bout : 9 s, dont 3 s pour le test. Le reste démarre les quatre services.
+- Broad : 9 s, dont 3 s pour les 17 tests. Le reste démarre Postgres.
+- Narrow : 1,4 s, presque tout dans la propriété sur le mapping. Unitaire : 0,8 s.
+- Les 16 s de la slide précédente comptent aussi la compilation et la reconstruction de l'image, après un changement.
 Question à poser : ajouter dix tests de bout en bout, qu'est-ce que ça changerait au temps de feedback ? Et à la confiance ?
 Le lien du sommet mène au tag `histoire-6-fin`.
 -->

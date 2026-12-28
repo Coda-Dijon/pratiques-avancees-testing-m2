@@ -7,17 +7,17 @@ const dossier = (chemin: string) => `${CODE}/tree/histoire-5-fin/src/${chemin}`
 const INTEGRATION = 'back/Bouchonnois.IntegrationTests'
 const METIER = 'back/Bouchonnois.Tests'
 
-// `sommet` : la pyramide à la fin de l'histoire 6, avec son premier test de bout en bout
+// `sommet` : la pyramide à la fin de l'histoire 6, avec son premier test de bout en bout et les temps mesurés
 const props = defineProps<{ sommet?: boolean }>()
 
 const etages = [
   {
-    nom: 'Bout en bout', nb: props.sommet ? 1 : 0, quoi: 'tous les services', techniques: props.sommet ? ['1 exemple'] : [],
+    nom: 'Bout en bout', temps: '9 s', parTest: '9 s', nb: props.sommet ? 1 : 0, quoi: 'tous les services', techniques: props.sommet ? ['1 exemple'] : [],
     tests: props.sommet ? [['partie-de-chasse.spec.ts', `${CODE}/blob/histoire-6-fin/src/e2e/tests/partie-de-chasse.spec.ts`]] : [],
     traverse: { front: true, alerte: true, api: true, coeur: true, repository: 'vrai', base: true },
   },
   {
-    nom: 'Broad', nb: 17, quoi: 'vrai Postgres', techniques: ['16 exemples', '1 PBT'],
+    nom: 'Broad', temps: '9 s', parTest: '0,5 s', nb: 17, quoi: 'vrai Postgres', techniques: ['16 exemples', '1 PBT'],
     tests: [
       ['PartiesApi', fichier(`${INTEGRATION}/PartiesApiTests.cs`)],
       ['JournalEnDirect', fichier(`${INTEGRATION}/JournalEnDirectTests.cs`)],
@@ -27,7 +27,7 @@ const etages = [
     traverse: { front: false, alerte: false, api: true, coeur: true, repository: 'vrai', base: true },
   },
   {
-    nom: 'Narrow', nb: 6, quoi: 'sans le vrai voisin', techniques: ['5 exemples', '1 PBT'],
+    nom: 'Narrow', temps: '1,4 s', parTest: '0,2 s', nb: 6, quoi: 'sans le vrai voisin', techniques: ['5 exemples', '1 PBT'],
     tests: [
       ['api.test.ts', fichier('front/src/api.test.ts')],
       ['AllerRetour', fichier(`${INTEGRATION}/AllerRetourTests.cs`)],
@@ -35,7 +35,7 @@ const etages = [
     traverse: { front: true, alerte: false, api: false, coeur: false, repository: 'vrai', base: false },
   },
   {
-    nom: 'Unitaire', nb: 64, quoi: 'faux repository', techniques: ['48 exemples', '7 PBT', '9 approval'],
+    nom: 'Unitaire', temps: '0,8 s', parTest: '0,01 s', nb: 64, quoi: 'faux repository', techniques: ['48 exemples', '7 PBT', '9 approval'],
     tests: [
       ['Métier', dossier(`${METIER}/Unit/Service`)],
       ['GoldenMaster', fichier(`${METIER}/Acceptance/GoldenMasterTests.cs`)],
@@ -52,7 +52,7 @@ const horsPyramide = [
 ]
 
 const H = 72
-const L = 400
+const L = props.sommet ? 300 : 400
 const demi = (y: number) => (y / (etages.length * H)) * (L / 2 - 2)
 const face = (rang: number, cote: 1 | -1) => {
   const haut = rang * H + (rang ? 3 : 0)
@@ -65,6 +65,12 @@ const face = (rang: number, cote: 1 | -1) => {
 <template>
   <div>
     <div class="pyramide">
+      <div v-if="sommet" class="temps">
+        <div v-for="etage in etages" :key="etage.nom" :style="{ height: `${H}px` }">
+          <b>{{ etage.temps }}</b>
+          <span>{{ etage.parTest }} / test</span>
+        </div>
+      </div>
       <svg :viewBox="`0 0 ${L} ${etages.length * H}`" :width="L" :height="etages.length * H" aria-hidden="true">
         <g v-for="(etage, rang) in etages" :key="etage.nom">
           <polygon v-if="!rang" :points="`${L / 2},0 ${L / 2 + demi(H - 3)},${H - 3} ${L / 2 - demi(H - 3)},${H - 3}`" :fill="etage.nb ? '#dd7a4c' : 'none'" stroke="#1b3b32" :stroke-dasharray="etage.nb ? undefined : '5 4'" />
@@ -102,6 +108,11 @@ const face = (rang: number, cote: 1 | -1) => {
 
 <style scoped>
 .pyramide { display: flex; gap: 1.25rem; }
+.temps { flex: none; width: 5.25rem; }
+.temps div { display: flex; flex-direction: column; justify-content: center; border-bottom: 1px dashed #9aa8a3; }
+.temps div:last-child { border-bottom: 0; }
+.temps b { font: 1.25rem 'Bungee', sans-serif; line-height: 1.2; }
+.temps span { font-size: 0.75rem; white-space: nowrap; }
 .nb { font: 26px 'Bungee', sans-serif; fill: #faf7f0; text-anchor: middle; }
 .nb.sommet { font-size: 22px; fill: #10241f; }
 .nb.vide { fill: #b4532a; }
