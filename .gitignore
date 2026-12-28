@@ -40,3 +40,5 @@ node_modules
 dist
 .slidev
 *.local
+# Couverture du front
+coverage/
