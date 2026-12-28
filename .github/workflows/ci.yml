@@ -18,7 +18,6 @@ env:
   DOTNET_CLI_TELEMETRY_OPTOUT: true
   DOTNET_VERSION: '10.0.x'
   NODE_VERSION: '24'
-  HUSKY: 0
 
 jobs:
   # 1. Le feedback rapide : tout part en parallèle
@@ -47,7 +46,7 @@ jobs:
         with:
           node-version: ${{ env.NODE_VERSION }}
           cache: npm
-      - run: npm ci
+      - run: npm ci --ignore-scripts
       - run: npx commitlint --from ${{ github.event.pull_request.base.sha }} --to ${{ github.event.pull_request.head.sha }} --verbose
 
   back:
@@ -80,7 +79,7 @@ jobs:
           node-version: ${{ env.NODE_VERSION }}
           cache: npm
           cache-dependency-path: src/front/package-lock.json
-      - run: npm ci
+      - run: npm ci --ignore-scripts
       - run: npm run test:coverage
       - name: Typage et build
         run: npm run build
@@ -150,7 +149,7 @@ jobs:
         run: .github/ecoindex-urls.sh http://localhost:3000 > ecoindex-urls.yaml
       - name: GreenIT Analysis
         id: greenit
-        uses: ythirion/greenit-analysis-action@v0.1.2
+        uses: ythirion/greenit-analysis-action@68a0f01cac7966edcaaa40cbac43d90eea3d4d0a # v0.1.2
         with:
           url-file: ecoindex-urls.yaml
           min-ecoindex: '85'

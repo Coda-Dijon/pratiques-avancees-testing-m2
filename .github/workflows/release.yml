@@ -12,8 +12,6 @@ jobs:
     name: Notes de version
     runs-on: ubuntu-latest
     timeout-minutes: 5
-    env:
-      HUSKY: 0
     steps:
       - uses: actions/checkout@v7
         with:
@@ -22,7 +20,7 @@ jobs:
         with:
           node-version: '24'
           cache: npm
-      - run: npm ci
+      - run: npm ci --ignore-scripts
       - run: npx git-cliff --latest --strip all --output notes.md
       - run: gh release create "$GITHUB_REF_NAME" --verify-tag --title "$GITHUB_REF_NAME" --notes-file notes.md
         env:

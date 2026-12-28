@@ -28,7 +28,7 @@ jobs:
           node-version: '24'
           cache: npm
           cache-dependency-path: slides/package-lock.json
-      - run: npm ci
+      - run: npm ci --ignore-scripts
       - run: npm run build -- --base "/${{ github.event.repository.name }}/"
       # Une adresse directe comme /histoire-3 doit retomber sur l'application
       - run: cp dist/index.html dist/404.html
