@@ -35,6 +35,7 @@ Desktop.ini
 StrykerOutput/
 
 # Slidev
+slides/index.html
 node_modules
 dist
 .slidev

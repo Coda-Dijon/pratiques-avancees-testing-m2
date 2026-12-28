@@ -19,7 +19,7 @@ services:
 
   api:
     build:
-      context: src
+      context: back
       dockerfile: Bouchonnois.Api/Dockerfile
     environment:
       ConnectionStrings__Bouchonnois: Host=postgres;Database=bouchonnois;Username=bouchonnois;Password=galinette;GSS Encryption Mode=Disable
@@ -32,7 +32,7 @@ services:
 
   alerte:
     build:
-      context: src
+      context: back
       dockerfile: Alerte.Api/Dockerfile
     environment:
       Bouchonnois__Url: http://api:8080

@@ -21,12 +21,14 @@ Ce qui est attendu du système a été clarifié pendant un atelier d'[Example M
 - Avant le premier jour, télécharger les images (plusieurs centaines de Mo) :
 
 ```bash
+cd src
 docker compose pull postgres
 docker compose build
 ```
 
 ## Lancer le système
 ```bash
+cd src
 docker compose up --build
 ```
 
@@ -48,7 +50,7 @@ curl -i http://localhost:8080/parties -H 'Content-Type: application/json' -d '{
 }'
 ```
 
-Pour repartir d'une base vide : `docker compose down --volumes` (efface toutes les parties de chasse).
+Pour repartir d'une base vide, depuis `src` : `docker compose down --volumes` (efface toutes les parties de chasse).
 
 ## L'architecture
 Du plus large au plus précis, avec les trois premiers niveaux du [modèle C4](https://c4model.com/).
@@ -151,29 +153,29 @@ flowchart TB
 ## Le code
 | Projet | Rôle |
 |---|---|
-| `src/Bouchonnois` | le métier et ses cas d'utilisation |
-| `src/Bouchonnois.Infrastructure` | la persistance Postgres : `Dapper` pour les requêtes, `Mapster` pour passer des tables au domaine |
-| `src/Bouchonnois.Api` | l'API ASP.NET Core, qui diffuse aussi le journal en direct avec `SignalR` |
-| `src/Alerte.Api` | un service pour les habitants : peut-on sortir de chez soi sans danger ? Il interroge l'API du Bouchonnois |
-| `front` | l'application en React, TypeScript et Vite |
-| `src/Bouchonnois.Tests` | les tests unitaires du métier |
-| `src/Alerte.Tests` | les tests unitaires du service d'alerte |
-| `src/Bouchonnois.IntegrationTests` | les tests de l'API et de la persistance, avec un vrai Postgres ([Testcontainers](https://dotnet.testcontainers.org/)) |
+| `src/back/Bouchonnois` | le métier et ses cas d'utilisation |
+| `src/back/Bouchonnois.Infrastructure` | la persistance Postgres : `Dapper` pour les requêtes, `Mapster` pour passer des tables au domaine |
+| `src/back/Bouchonnois.Api` | l'API ASP.NET Core, qui diffuse aussi le journal en direct avec `SignalR` |
+| `src/back/Alerte.Api` | un service pour les habitants : peut-on sortir de chez soi sans danger ? Il interroge l'API du Bouchonnois |
+| `src/front` | l'application en React, TypeScript et Vite |
+| `src/back/Bouchonnois.Tests` | les tests unitaires du métier |
+| `src/back/Alerte.Tests` | les tests unitaires du service d'alerte |
+| `src/back/Bouchonnois.IntegrationTests` | les tests de l'API et de la persistance, avec un vrai Postgres ([Testcontainers](https://dotnet.testcontainers.org/)) |
 
 ## Développer le front
 Avec l'API démarrée :
 
 ```bash
-cd front
+cd src/front
 npm install
 npm run dev   # http://localhost:3000
 ```
 
-Le conteneur `front` occupe le même port : arrête-le avant avec `docker compose stop front`.
+Le conteneur `front` occupe le même port : arrête-le avant, depuis `src`, avec `docker compose stop front`.
 
 ## Lancer les tests
 ```bash
-cd src
+cd src/back
 dotnet test Bouchonnois.Tests   # unitaires, sans Docker
 dotnet test Bouchonnois.slnx    # tous, Docker démarré
 ```
