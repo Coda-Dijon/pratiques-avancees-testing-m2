@@ -11,8 +11,8 @@ Au tag `histoire-5-fin`, 95 tests :
 | Étage | Tests | Combien | Durée |
 |---|---|---|---|
 | Bout en bout | aucun | 0 | |
-| `Broad`, avec Postgres | `PartiesApiTests` (10), `JournalEnDirectTests` (3), `PostgresPartieDeChasseRepositoryTests` (3), `SauvegarderPuisRelireNePerdRien` (1) | 17 | 4 s, plus le démarrage de Postgres |
-| `Narrow`, sans la base | `api.test.ts` face à une fausse API (5), `VersLesTablesPuisVersLeDomaineNePerdRien` (1) | 6 | moins d'une seconde |
+| `Broad Integration Tests`, avec Postgres | `PartiesApiTests` (10), `JournalEnDirectTests` (3), `PostgresPartieDeChasseRepositoryTests` (3), `SauvegarderPuisRelireNePerdRien` (1) | 17 | 4 s, plus le démarrage de Postgres |
+| `Narrow Integration Tests`, sans la base | `api.test.ts` face à une fausse API (5), `VersLesTablesPuisVersLeDomaineNePerdRien` (1) | 6 | moins d'une seconde |
 | Unitaires | `Bouchonnois.Tests` (53), `Alerte.Tests` (4), le reste du front (7) | 64 | environ 1 s par projet |
 | Hors pyramide | `Bouchonnois.ArchitectureTests` | 8 | 3 s |
 
