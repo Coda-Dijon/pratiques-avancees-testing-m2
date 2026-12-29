@@ -28,6 +28,50 @@ Dessine la **pyramide actuelle** de ton projet. Pour chaque étage :
 
 Un étage vide se dessine aussi.
 
+Voici un modèle à copier dans `STRATEGIE.md`. Tu peux aussi la dessiner avec l'outil de ton choix, si on y lit les mêmes informations.
+
+````markdown
+```
+                /\
+               /  \
+              /E2E \
+             /  …   \                   … s
+            /________\
+           /          \
+          /   Broad    \
+         /   … tests    \               … s
+        /________________\
+       /                  \
+      /       Narrow       \
+     /       … tests        \           … s
+    /________________________\
+   /                          \
+  /          Unitaire          \
+ /           … tests            \       … s
+/________________________________\
+```
+
+| Étage | Tests | Temps | Ce que le temps comprend | Ce que les tests traversent |
+|---|---|---|---|---|
+| Bout en bout | … | … s | … | … |
+| Broad | … | … s | … | … |
+| Narrow | … | … s | … | … |
+| Unitaire | … | … s | … | … |
+
+Hors de la pyramide : …
+````
+
+Et rempli, pour le Bouchonnois à la fin de l'histoire 6 :
+
+| Étage | Tests | Temps | Ce que le temps comprend | Ce que les tests traversent |
+|---|---|---|---|---|
+| Bout en bout | 1 | 9 s | le démarrage des quatre services | tout : front, API, Alerte, Postgres |
+| Broad | 17 | 9 s | le démarrage de Postgres | l'API, le métier, le vrai Postgres |
+| Narrow | 6 | 1,4 s | les tests seuls | le client HTTP du front, ou le mapping vers les tables |
+| Unitaire | 64 | 0,8 s | les tests seuls | le métier, avec un fake repository |
+
+Hors de la pyramide : le Mutation Testing et les 8 règles d'architecture.
+
 Puis cherche ce que valent ces tests. Sont-ils lisibles ? Voient-ils quand le code casse ? Sont-ils stables ? Appuie chaque constat sur un **fait** de ton projet : un mutant survivant, une ligne cassée sans aucun test rouge, un test que personne ne comprend...
 
 La [checklist](../docs/checklist-pour-lundi.md) t'aide à savoir où regarder.
@@ -37,7 +81,7 @@ Pars des **risques**, jamais des outils :
 
 1. Qu'est-ce qui ferait vraiment mal si ça cassait ? Classe trois à cinq risques
 2. Pour chacun, quel type de test, à quel étage ? Ou pourquoi aucun
-3. Dessine la **pyramide cible**
+3. Dessine la **pyramide cible**, avec le même modèle : les nombres et les temps deviennent des objectifs
 4. À quel moment lancer chaque étage : avant le push, à chaque push, avant de livrer ?
 5. Qu'est-ce que tu choisis de **ne pas tester**, et pourquoi ?
 
@@ -90,7 +134,7 @@ Le lien vers ton dépôt, accessible à ton enseignant, avec :
 Le projet en trois lignes, ma part dedans, et la commande pour lancer les tests de chaque étage.
 
 ## L'existant
-La pyramide : tests et temps par étage, et comment je les ai mesurés.
+La pyramide actuelle (modèle dans l'énoncé), et comment j'ai mesuré les temps.
 Mes constats, chacun avec son fait.
 
 ## La stratégie
