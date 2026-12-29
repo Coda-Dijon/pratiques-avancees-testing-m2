@@ -11,7 +11,7 @@ codeSlide: true
 
 ### 1. Auditer
 
-Ta pyramide actuelle, avec les **temps mesurés**.
+Ta <a href="https://ythirion.github.io/outils-du-bouchonnois/pyramide/" target="_blank">pyramide actuelle ↗</a>, avec les **temps mesurés**.
 Que valent vraiment ces tests ?
 
 </div>
@@ -54,6 +54,7 @@ Corriger et ajouter des tests, avec **au moins deux concepts** du cours.
 <!--
 Travail individuel, sur un de leurs projets. Un projet de groupe convient, si chacun rend son propre audit et ses propres tests.
 Projet d'entreprise : seulement avec l'accord de l'entreprise.
+La pyramide se dessine avec l'outil en ligne, qui s'ouvre sur celle du Bouchonnois.
 Laisser 5 minutes pour que chacun choisisse son projet et le dise à son voisin.
 À annoncer ici : la date de rendu et l'ordre de passage.
 -->

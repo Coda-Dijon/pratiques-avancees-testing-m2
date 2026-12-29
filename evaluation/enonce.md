@@ -20,59 +20,24 @@ Pendant le module, tu as fait parler les tests du Bouchonnois. Maintenant, c'est
 Ton projet n'a presque pas de tests ? Tu peux le choisir quand même. On note ton diagnostic et tes choix, pas l'état du projet au départ.
 
 ## 1. Audite l'existant
-Dessine la **pyramide actuelle** de ton projet. Pour chaque étage :
+Dessine la **pyramide actuelle** de ton projet avec [La pyramide de tests](https://ythirion.github.io/outils-du-bouchonnois/pyramide/). Elle s'ouvre sur l'exemple du Bouchonnois : clique sur « Saisir mes chiffres » pour commencer la tienne.
 
-- le **nombre** de tests
-- le **temps** d'exécution, mesuré et non estimé : un étage à la fois, trois essais, garde celui du milieu. Dis ce que ce temps comprend (compilation, démarrage de la base...)
-- ce que les tests traversent vraiment
+1. **Mon architecture** : choisis un type d'architecture, puis mets tes grands composants
+2. **Mes étages** : pour chaque étage
+   - le **nombre** de tests
+   - le **temps** d'exécution, mesuré et non estimé : un étage à la fois, trois essais, garde celui du milieu
+   - ce que ce temps comprend (compilation, démarrage de la base...)
+3. **Ce que chaque étage traverse** : vrai, fake ou pas traversé. L'outil propose un premier coloriage : corrige-le d'après ton code
 
-Un étage vide se dessine aussi.
+Un étage vide se garde aussi : c'est une information.
 
-`Narrow` et `broad` sont deux étages de **tests d'intégration** : sans le vrai voisin, ou avec lui ([histoire 6](../histoires/06.le-bon-test-va-jusquau-bout/enonce.md)).
+`Narrow` et `Broad` sont deux étages de **tests d'intégration** : sans le vrai voisin, ou avec lui ([histoire 6](../histoires/06.le-bon-test-va-jusquau-bout/enonce.md)).
 
-Voici un modèle à copier dans `STRATEGIE.md`. Tu peux aussi la dessiner avec l'outil de ton choix, si on y lit les mêmes informations.
+Ce qui n'est pas un étage, comme le Mutation Testing ou les règles d'architecture, se note à côté, dans `STRATEGIE.md`.
 
-````markdown
-```
-                /\
-               /  \
-              /E2E \
-             /  …   \                   … s
-            /________\
-           /  Broad   \
-          /Integration \
-         /   … tests    \               … s
-        /________________\
-       /      Narrow      \
-      /    Integration     \
-     /       … tests        \           … s
-    /________________________\
-   /                          \
-  /          Unitaire          \
- /           … tests            \       … s
-/________________________________\
-```
+L'outil pose des questions dans « À te demander ». Elles t'aident à démarrer, elles ne remplacent pas ton diagnostic.
 
-| Étage | Tests | Temps | Ce que le temps comprend | Ce que les tests traversent |
-|---|---|---|---|---|
-| Bout en bout | … | … s | … | … |
-| Broad Integration Tests | … | … s | … | … |
-| Narrow Integration Tests | … | … s | … | … |
-| Unitaire | … | … s | … | … |
-
-Hors de la pyramide : …
-````
-
-Et rempli, pour le Bouchonnois à la fin de l'histoire 6 :
-
-| Étage | Tests | Temps | Ce que le temps comprend | Ce que les tests traversent |
-|---|---|---|---|---|
-| Bout en bout | 1 | 9 s | le démarrage des quatre services | tout : front, API, Alerte, Postgres |
-| Broad Integration Tests | 17 | 9 s | le démarrage de Postgres | l'API, le métier, le vrai Postgres |
-| Narrow Integration Tests | 6 | 1,4 s | les tests seuls | le client HTTP du front, ou le mapping vers les tables |
-| Unitaire | 64 | 0,8 s | les tests seuls | le métier, avec un fake repository |
-
-Hors de la pyramide : le Mutation Testing et les 8 règles d'architecture.
+> Tes chiffres restent dans ton navigateur. Le lien de partage les contient : pour un projet d'entreprise, ne le donne qu'à ton enseignant.
 
 Puis cherche ce que valent ces tests. Sont-ils lisibles ? Voient-ils quand le code casse ? Sont-ils stables ? Appuie chaque constat sur un **fait** de ton projet : un mutant survivant, une ligne cassée sans aucun test rouge, un test que personne ne comprend...
 
@@ -83,7 +48,7 @@ Pars des **risques**, jamais des outils :
 
 1. Qu'est-ce qui ferait vraiment mal si ça cassait ? Classe trois à cinq risques
 2. Pour chacun, quel type de test, à quel étage ? Ou pourquoi aucun
-3. Dessine la **pyramide cible**, avec le même modèle : les nombres et les temps deviennent des objectifs
+3. Dessine la **pyramide cible** dans le même outil, côté « Cible » : les nombres et les temps deviennent des objectifs. La vue « Actuelle / cible » montre l'écart
 4. À quel moment lancer chaque étage : avant le push, à chaque push, avant de livrer ?
 5. Qu'est-ce que tu choisis de **ne pas tester**, et pourquoi ?
 
@@ -129,19 +94,25 @@ Tu peux t'en servir partout. Tu restes responsable de ce que tu rends :
 Le lien vers ton dépôt, accessible à ton enseignant, avec :
 
 - tes tests, dans des **commits séparés** du reste, ou une pull request
-- `STRATEGIE.md` à la racine, 2 à 3 pages, sur ce modèle :
+- tes **deux pyramides**, actuelle et cible, faites avec l'outil :
+  - leurs images (« Image PNG »), dans le dépôt et affichées dans `STRATEGIE.md`
+  - leurs tableaux (« Copier le tableau Markdown » copie les deux)
+  - le lien pour les ouvrir (« Copier le lien » contient les deux)
+- `STRATEGIE.md` à la racine, 2 à 3 pages sans compter les pyramides, sur ce modèle :
 
 ```markdown
 # Stratégie de test : <projet>
 Le projet en trois lignes, ma part dedans, et la commande pour lancer les tests de chaque étage.
 
 ## L'existant
-La pyramide actuelle (modèle dans l'énoncé), et comment j'ai mesuré les temps.
+La pyramide actuelle : son image, son tableau, le lien pour l'ouvrir.
+Comment j'ai mesuré les temps, et ce qui est hors de la pyramide.
 Mes constats, chacun avec son fait.
 
 ## La stratégie
 Les risques, du plus grave au moins grave.
-La pyramide cible, et quand chaque étage se lance.
+La pyramide cible : son image, son tableau, l'écart avec l'actuelle.
+Quand chaque étage se lance.
 Ce que je ne teste pas, et pourquoi.
 
 ## Ce que j'ai changé
@@ -163,7 +134,7 @@ La date de rendu et l'ordre de passage sont donnés par ton enseignant.
 
 | Critère | Points | Tous les points | La moitié |
 |---|---|---|---|
-| Pyramide actuelle | 1,5 | Tous les étages, même vides, avec leur nombre de tests. Chaque test est au bon étage | Des tests mal classés, ou un étage oublié |
+| Pyramide actuelle | 1,5 | Faite avec l'outil. Tous les étages, même vides, avec leur nombre de tests. Chaque test est au bon étage, et ce qu'il traverse est juste | Des tests mal classés, un étage oublié, ou le coloriage proposé gardé sans le vérifier |
 | Temps d'exécution | 1,5 | Mesurés par étage. On sait comment, et ce qu'ils comprennent | Un seul temps global, ou aucune explication |
 | Qualité des tests | 2 | Plusieurs constats (lisibilité, détection, stabilité), chacun appuyé sur un fait du projet | Des constats justes, mais sans fait pour les appuyer |
 | Diagnostic | 1 | Le problème le plus important est nommé, et on comprend pourquoi c'est lui | Une liste de défauts, sans priorité |

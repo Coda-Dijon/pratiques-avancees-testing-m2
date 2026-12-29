@@ -70,7 +70,7 @@ layout: atelier
 
 Un fusil, c'est un test. Un oiseau, c'est un bug : plus on l'arrête **tard**, plus il coûte **cher**.
 
-1. Répartissez vos **10 fusils** : unitaires, intégration, E2E
+1. Répartissez vos **10 fusils** entre les trois types de tests
 2. Cliquez sur **Ship It !** et observez les oiseaux
 3. Ajustez votre stratégie pour **réduire le coût**
 
@@ -80,11 +80,11 @@ Quelle répartition coûte le moins cher ? **Pourquoi ?**
 
 <div>
 
-<a href="https://claude.ai/artifact/1sSoDwcU1RB6kKeAUKmsiq" target="_blank"><img src="/anatomie-dun-test/ship-it.webp" alt="Ship It du Bouchonnois, le jeu de la pyramide des tests (ouvrir le jeu)" class="rounded-lg" /></a>
+<a href="https://ythirion.github.io/outils-du-bouchonnois/ship-it/" target="_blank"><img src="/anatomie-dun-test/ship-it.webp" alt="Ship It du Bouchonnois, le jeu de la pyramide des tests (ouvrir le jeu)" class="rounded-lg" /></a>
 
-<a href="https://claude.ai/artifact/1sSoDwcU1RB6kKeAUKmsiq" target="_blank" class="link-preview link-preview-sm mt-4">
+<a href="https://ythirion.github.io/outils-du-bouchonnois/ship-it/" target="_blank" class="link-preview link-preview-sm mt-4">
   <div class="link-preview-title">Jouer à Ship It du Bouchonnois</div>
-  <div class="link-preview-url">claude.ai/artifact/1sSoDwcU1RB6kKeAUKmsiq</div>
+  <div class="link-preview-url">ythirion.github.io/outils-du-bouchonnois/ship-it</div>
 </a>
 
 </div>
