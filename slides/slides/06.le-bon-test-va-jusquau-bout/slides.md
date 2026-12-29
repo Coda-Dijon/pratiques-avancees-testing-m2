@@ -36,7 +36,7 @@ codeSlide: true
 
 <div>
 
-### Narrow : sans la base
+### Narrow Integration Test
 
 <Oignon api coeur repository="faux" class="w-full h-56" />
 
@@ -48,7 +48,7 @@ codeSlide: true
 
 <div v-click>
 
-### Broad : avec la base
+### Broad Integration Test
 
 <Oignon api coeur repository="vrai" base class="w-full h-56" />
 
@@ -454,7 +454,7 @@ codeSlide: true
 
 <div class="mt-6 text-lg space-y-3">
 
-- « Intégration » ne suffit pas : **narrow** ou **broad** ?
+- « Test d'intégration » ne suffit pas : **narrow** ou **broad** ?
 - Un étage de la pyramide n'est pas une **technique**
 - Un E2E vérifie les flèches, mais **tard**, et sans dire **qui** a cassé
 - On en garde peu, sur les parcours qui comptent
