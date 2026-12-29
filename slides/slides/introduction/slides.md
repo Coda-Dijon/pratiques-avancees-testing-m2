@@ -82,7 +82,7 @@ layout: section
 
 Puis : <Link to="force">Que la force soit avec vous</Link> : CI et stratégie de test
 
-<div class="accent-badge mt-6">Un rendu individuel après le module</div>
+<div class="accent-badge mt-6">À la fin : la même chose, sur <Link to="evaluation">un de tes projets</Link></div>
 
 ---
 layout: section

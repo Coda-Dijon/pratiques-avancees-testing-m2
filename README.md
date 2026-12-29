@@ -186,6 +186,8 @@ Chaque histoire part d'un symptôme, propose un concept, puis une mission.
 8. [Le bon test n'oublie personne](histoires/08.le-bon-test-noublie-personne/enonce.md) : accessibilité, avec Playwright et axe
 9. [Le test généré par IA ne se croit pas sur parole](histoires/09.le-test-genere-par-ia-ne-se-croit-pas-sur-parole/enonce.md) : juger une suite générée, puis améliorer le prompt
 
+Pour finir, à toi de jouer sur un de tes projets : [l'évaluation et son barème](evaluation/enonce.md)
+
 Et pour la suite, dans ta propre base de tests : [ta checklist pour lundi](docs/checklist-pour-lundi.md)
 
 ## Les slides
