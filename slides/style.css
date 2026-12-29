@@ -132,3 +132,11 @@
 .slidev-layout code {
   font-variant-ligatures: none;
 }
+
+/* La slide de fin */
+.slidev-layout.merci-slide {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
