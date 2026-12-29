@@ -28,6 +28,8 @@ Dessine la **pyramide actuelle** de ton projet. Pour chaque étage :
 
 Un étage vide se dessine aussi.
 
+`Narrow` et `broad` sont deux étages de **tests d'intégration** : sans le vrai voisin, ou avec lui ([histoire 6](../histoires/06.le-bon-test-va-jusquau-bout/enonce.md)).
+
 Voici un modèle à copier dans `STRATEGIE.md`. Tu peux aussi la dessiner avec l'outil de ton choix, si on y lit les mêmes informations.
 
 ````markdown
@@ -37,12 +39,12 @@ Voici un modèle à copier dans `STRATEGIE.md`. Tu peux aussi la dessiner avec l
               /E2E \
              /  …   \                   … s
             /________\
-           /          \
-          /   Broad    \
+           /  Broad   \
+          /Integration \
          /   … tests    \               … s
         /________________\
-       /                  \
-      /       Narrow       \
+       /      Narrow      \
+      /    Integration     \
      /       … tests        \           … s
     /________________________\
    /                          \
@@ -54,8 +56,8 @@ Voici un modèle à copier dans `STRATEGIE.md`. Tu peux aussi la dessiner avec l
 | Étage | Tests | Temps | Ce que le temps comprend | Ce que les tests traversent |
 |---|---|---|---|---|
 | Bout en bout | … | … s | … | … |
-| Broad | … | … s | … | … |
-| Narrow | … | … s | … | … |
+| Broad Integration Tests | … | … s | … | … |
+| Narrow Integration Tests | … | … s | … | … |
 | Unitaire | … | … s | … | … |
 
 Hors de la pyramide : …
@@ -66,8 +68,8 @@ Et rempli, pour le Bouchonnois à la fin de l'histoire 6 :
 | Étage | Tests | Temps | Ce que le temps comprend | Ce que les tests traversent |
 |---|---|---|---|---|
 | Bout en bout | 1 | 9 s | le démarrage des quatre services | tout : front, API, Alerte, Postgres |
-| Broad | 17 | 9 s | le démarrage de Postgres | l'API, le métier, le vrai Postgres |
-| Narrow | 6 | 1,4 s | les tests seuls | le client HTTP du front, ou le mapping vers les tables |
+| Broad Integration Tests | 17 | 9 s | le démarrage de Postgres | l'API, le métier, le vrai Postgres |
+| Narrow Integration Tests | 6 | 1,4 s | les tests seuls | le client HTTP du front, ou le mapping vers les tables |
 | Unitaire | 64 | 0,8 s | les tests seuls | le métier, avec un fake repository |
 
 Hors de la pyramide : le Mutation Testing et les 8 règles d'architecture.

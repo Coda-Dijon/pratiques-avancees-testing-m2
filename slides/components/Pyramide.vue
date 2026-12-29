@@ -17,7 +17,7 @@ const etages = [
     traverse: { front: true, alerte: true, api: true, coeur: true, repository: 'vrai', base: true },
   },
   {
-    nom: 'Broad', temps: '9 s', parTest: '0,5 s', nb: 17, quoi: 'vrai Postgres', techniques: ['16 exemples', '1 PBT'],
+    nom: 'Broad Integration Tests', temps: '9 s', parTest: '0,5 s', nb: 17, quoi: 'vrai Postgres', techniques: ['16 exemples', '1 PBT'],
     tests: [
       ['PartiesApi', fichier(`${INTEGRATION}/PartiesApiTests.cs`)],
       ['JournalEnDirect', fichier(`${INTEGRATION}/JournalEnDirectTests.cs`)],
@@ -27,7 +27,7 @@ const etages = [
     traverse: { front: false, alerte: false, api: true, coeur: true, repository: 'vrai', base: true },
   },
   {
-    nom: 'Narrow', temps: '1,4 s', parTest: '0,2 s', nb: 6, quoi: 'sans le vrai voisin', techniques: ['5 exemples', '1 PBT'],
+    nom: 'Narrow Integration Tests', temps: '1,4 s', parTest: '0,2 s', nb: 6, quoi: 'sans le vrai voisin', techniques: ['5 exemples', '1 PBT'],
     tests: [
       ['api.test.ts', fichier('front/src/api.test.ts')],
       ['AllerRetour', fichier(`${INTEGRATION}/AllerRetourTests.cs`)],

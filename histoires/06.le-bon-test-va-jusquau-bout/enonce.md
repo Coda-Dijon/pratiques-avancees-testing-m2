@@ -29,8 +29,8 @@ Depuis cinq histoires, tu ajoutes des tests : des exemples, des scénarios, des 
 ## Le concept : petits, étroits, larges
 Le mot « test d'intégration » désigne deux choses très différentes. Dans ce module, on les sépare ainsi :
 
-- **Narrow** (étroit) : on teste un adapter **sans la base**. Un faux prend la place du vrai voisin : un repository en mémoire, un `fetch` remplacé.
-- **Broad** (large) : on teste avec **le vrai adapter et la vraie base**.
+- **Narrow Integration Test** (étroit) : on teste un adapter **sans la base**. Un faux prend la place du vrai voisin : un repository en mémoire, un `fetch` remplacé.
+- **Broad Integration Test** (large) : on teste avec **le vrai adapter et la vraie base**.
 
 Au-dessus, le test **de bout en bout** démarre tous les services et passe par un vrai navigateur.
 
@@ -45,7 +45,7 @@ La pyramide répond à **une** question : *quelle quantité de vrai code ce test
 
 | Question | Réponses possibles |
 |---|---|
-| Quelle quantité de vrai code ? | unitaire, `narrow`, `broad`, bout en bout |
+| Quelle quantité de vrai code ? | unitaire, intégration `narrow`, intégration `broad`, bout en bout |
 | D'où viennent les données ? | des exemples choisis, un générateur |
 | À quoi compare-t-on ? | une assertion, un fichier approuvé |
 | Exécute-t-on seulement le code ? | oui, ou on lit sa structure |
