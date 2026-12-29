@@ -84,5 +84,9 @@ src: ./slides/que-la-force-soit-avec-vous/slides.md
 ---
 
 ---
+src: ./slides/evaluation/slides.md
+---
+
+---
 src: ./slides/conclusion/slides.md
 ---
