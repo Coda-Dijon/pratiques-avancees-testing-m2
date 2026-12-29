@@ -42,6 +42,20 @@ Toutes les propriétés ne se ressemblent pas. Quelques familles récurrentes :
 
 Sur le Bouchonnois, `Tirer` retire une balle -> c'est un **invariant**. `Demarrer` réussit dès qu'il y a des galinettes et des chasseurs armés -> c'est une propriété de **succès sous précondition**.
 
+### Où trouver tes propriétés ?
+Repars de l'[Example Mapping](../../example-mapping/example-mapping.webp) : le métier y a déjà écrit ses règles.
+
+- une carte **bleue** est une règle : souvent, une propriété ou sa précondition
+- ses cartes **vertes** sont des exemples : elles montrent ce qui peut varier, et les cas d'échec
+- une carte **rouge** est une question : à poser au métier avant d'écrire la propriété
+
+Pour « Démarrer une partie de chasse », les trois cartes bleues donnent la précondition :
+
+```text
+forall (terrain avec des galinettes, groupe de chasseurs tous armés)
+la partie de chasse démarre avec succès
+```
+
 ### Générateurs et shrinking
 Le framework a besoin de savoir comment fabriquer des entrées valides : c'est le rôle des **générateurs**. Tu peux composer les générateurs fournis par la librairie (`int`, `string`, listes, ...) pour construire les tiens (*"un terrain avec au moins 1 galinette"*, *"un groupe de 1 à 50 chasseurs, tous avec au moins 1 balle"*).
 
@@ -81,7 +95,7 @@ Tes générateurs ne produisent que des données bien élevées. Les utilisateur
 > ⚠️ Restreindre le générateur jusqu'à ce que le test passe, c'est approuver sans relire (Histoire 3). Chaque restriction doit avoir une raison, écrite à côté.
 
 ## Pour aller plus loin
-- Identifie d'autres propriétés à partir de l'`Example Mapping` de l'atelier : `PrendreLapéro`/`ReprendreLaPartie` (aller-retour de statut ?), `TerminerLaPartie` (le vainqueur a toujours le plus de galinettes, quel que soit le nombre de chasseurs ?).
+- Identifie d'autres propriétés à partir des autres cartes de l'`Example Mapping` : `PrendreLapéro`/`ReprendreLaPartie` (aller-retour de statut ?), `TerminerLaPartie` (le vainqueur a toujours le plus de galinettes, quel que soit le nombre de chasseurs ?).
 - Les tests `example-based` existants deviennent-ils inutiles une fois la propriété écrite ? Qu'est-ce que chacun des deux apporte que l'autre n'apporte pas ?
 
 ## Reflect

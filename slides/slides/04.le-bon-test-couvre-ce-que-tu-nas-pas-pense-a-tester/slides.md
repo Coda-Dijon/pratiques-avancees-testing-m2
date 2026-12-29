@@ -185,6 +185,44 @@ codeSlide: true
 layout: section
 ---
 
+# Quelles propriétés identifier ?
+
+<img src="/04.le-bon-test-couvre-ce-que-tu-nas-pas-pense-a-tester/demarrer-example-mapping.webp" alt="Example Mapping de Démarrer une partie de chasse : trois règles en bleu, leurs exemples en vert" class="h-80 mx-auto rounded-lg" />
+
+<div class="accent-badge mt-5">Repars de l'Example Mapping : une règle bleue est souvent une propriété</div>
+
+<!--
+L'Example Mapping vu pendant l'exploration : on ne part pas de zéro, le métier a déjà écrit les règles.
+- Carte bleue, une règle : une bonne candidate pour une propriété
+- Cartes vertes, ses exemples : elles montrent ce qui varie, et les cas d'échec
+- Carte rouge, une question : à poser au métier avant d'écrire la propriété
+-->
+
+---
+codeSlide: true
+---
+
+# Démarrer une partie : identifier la règle
+
+```text
+forall (terrain avec des galinettes, groupe de chasseurs tous armés)
+La partie de chasse doit démarrer avec succès
+```
+
+<div class="mt-6 text-lg space-y-2">
+
+- Peu importe le nom du terrain ou des chasseurs
+- Peu importe leur nombre
+- Seule compte la précondition : au moins 1 galinette, au moins 1 chasseur, au moins 1 balle chacun
+
+</div>
+
+<div class="accent-badge mt-8">Les trois cartes bleues sont devenues la précondition</div>
+
+---
+layout: section
+---
+
 <div class="flex items-center gap-12">
 
 <div class="flex-1">
