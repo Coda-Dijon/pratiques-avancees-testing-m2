@@ -32,7 +32,7 @@ const etages = [
       ['api.test.ts', fichier('front/src/api.test.ts')],
       ['AllerRetour', fichier(`${INTEGRATION}/AllerRetourTests.cs`)],
     ],
-    traverse: { front: true, alerte: false, api: false, coeur: false, repository: 'vrai', base: false },
+    traverse: { front: true, alerte: false, api: false, coeur: true, repository: 'vrai', base: false },
   },
   {
     nom: 'Unitaire', temps: '0,8 s', parTest: '0,01 s', nb: 64, quoi: 'faux repository', techniques: ['48 exemples', '7 PBT', '9 approval'],
@@ -42,7 +42,7 @@ const etages = [
       ['Bulletin', fichier('back/Alerte.Tests/BulletinTests.cs')],
       ['texte.test.ts', fichier('front/src/texte.test.ts')],
     ],
-    traverse: { front: false, alerte: false, api: false, coeur: true, base: false },
+    traverse: { front: true, alerte: true, api: false, coeur: true, base: false },
   },
 ] as const
 
